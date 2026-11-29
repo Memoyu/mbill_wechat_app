@@ -91,19 +91,13 @@ function handleLedgerClick(ledger: ILedger) {
         <view class="p-2 space-y-1.5">
           <view
             v-for="ledger in ledgers" :key="ledger.ledgerId"
-            class="mb-block-bg relative flex items-center gap-3 border rounded-md p-3 transition-all"
             @tap="handleLedgerClick(ledger)"
           >
-            <view class="flex flex-1 items-center gap-3">
-              <view
-                class="truncate text-sm"
-                :class="[isSelected(ledger) ? 'text-[var(--wot-primary-6)] font-medium' : 'text-gray-700']"
-              >
+            <checked-mask :value="isSelected(ledger)">
+              <view class="flex items-center truncate mb-block-bg p-3 text-sm">
                 {{ ledger.name }}
               </view>
-            </view>
-
-            <checked-mask :value="isSelected(ledger)" />
+            </checked-mask>
           </view>
         </view>
       </scroll-view>

@@ -31,7 +31,7 @@ const isSelected = computed(() => selecteds.value.includes(props.item[props.valu
 
 <template>
   <view class="relative flex items-center rounded-md bg-[var(--wot-filled-oppo)] px-3 py-2" @tap.stop="emit('tap', item)">
-    <checked-mask :value="isSelected" :show-check="showCheck" :position="checkPosition" />
+    <checked-mask :value="isSelected" :show-check="showCheck" :position="checkPosition" :show-bg="false" />
     <view v-if="showIcon" class="mr-2">
       <bill-icon size="23" :icon="item[iconKey]" :text="item[labelKey]" />
     </view>

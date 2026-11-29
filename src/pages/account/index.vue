@@ -320,7 +320,9 @@ function handleDelete() {
   >
     <template #title>
       <view class="flex items-center gap-2 px-2">
-        <bill-icon :icon="editAccount.icon" :text="editAccount.name" />
+        <view class="shrink-0">
+          <bill-icon :icon="editAccount.icon" :text="editAccount.name" />
+        </view>
         <wd-input v-model="editAccount.name" custom-class="w-full" type="text" placeholder="账户名称" />
       </view>
     </template>

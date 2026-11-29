@@ -19,19 +19,18 @@ const hasChild = computed(() => props.item.childs && props.item.childs.length > 
 </script>
 
 <template>
-  <view class="relative rounded-md" :style="{ height: `${height}px` }">
-    <checked-mask :value="isSelected" position="lt" />
-    <view class="h-full flex flex-col justify-center gap-1 px-1">
-      <view class="flex justify-center">
-        <view class="relative" :class="[hasChild ? 'grid-select-item-has-more' : '']">
+  <checked-mask :value="isSelected" position="lt">
+    <view :style="{ height: `${height}px` }">
+      <view class="h-full flex flex-col justify-center gap-1 px-1">
+        <view class="flex justify-center" :class="[hasChild ? 'grid-select-item-has-more' : '']">
           <bill-icon :icon="item.icon" :text="item.name" :css-icon="cssIcon" />
         </view>
-      </view>
-      <view class="truncate text-center text-xs">
-        {{ item.name }}
+        <view class="z-1 truncate text-center text-xs">
+          {{ item.name }}
+        </view>
       </view>
     </view>
-  </view>
+  </checked-mask>
 </template>
 
 <style lang="scss" scoped>
@@ -40,12 +39,12 @@ const hasChild = computed(() => props.item.childs && props.item.childs.length > 
   &:before {
     content: '';
     position: absolute;
-    right: -6px;
+    right: 7px;
     bottom: 0;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    z-index: 9;
+    z-index: 2;
     border: 2px solid white;
     @apply: dark:bg-[var(--wot-primary-9)] bg-[var(--wot-primary-6)];
   }

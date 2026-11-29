@@ -329,7 +329,9 @@ function handleDelete() {
   >
     <template #title>
       <view class="flex items-center gap-2 px-2">
-        <bill-icon :icon="editCategory.icon" :text="editCategory.name" />
+        <view class="shrink-0">
+          <bill-icon :icon="editCategory.icon" :text="editCategory.name" />
+        </view>
         <wd-input v-model="editCategory.name" custom-class="w-full" type="text" placeholder="分类名称" />
       </view>
     </template>

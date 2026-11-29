@@ -122,17 +122,18 @@ defineExpose({ scrollIntoView })
             :key="icon.path"
             class="flex items-center justify-center"
           >
-            <view
-              :id="`ICON-ITEM-${icon.id}`"
-              class="relative h-32px rounded-full shadow-sm transition-all duration-200"
-              hover-class="scale-95 shadow-md"
-              :hover-start-time="0"
-              :hover-stay-time="200"
-              @tap="handleIconClick(icon)"
-            >
-              <wd-img :width="32" :height="32" :src="icon.url" round :lazy-load="true" />
-              <checked-mask :value="selected === icon.id" :show-check="false" :show-bg="false" />
-            </view>
+            <checked-mask rounded="full" :value="selected === icon.id" :show-check="false" :show-bg="false">
+              <view
+                :id="`ICON-ITEM-${icon.id}`"
+                class="h-32px"
+                hover-class="scale-95 shadow-md"
+                :hover-start-time="0"
+                :hover-stay-time="200"
+                @tap="handleIconClick(icon)"
+              >
+                <wd-img :width="32" :height="32" :src="icon.url" round :lazy-load="true" />
+              </view>
+            </checked-mask>
           </view>
         </view>
       </scroll-view>

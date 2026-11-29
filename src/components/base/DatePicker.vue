@@ -70,16 +70,17 @@ function handleConfirm() {
       <view
         v-for="item in types"
         :key="item.value"
-        class="mb-filled-bg relative rounded-lg px-5 py-1"
+        class="relative"
         @tap="innerType = item.value as DateTimeType"
       >
-        <view class="flex flex-col items-center justify-between">
-          <view class="iconfont text-3xl" :class="[item.icon]" />
-          <view>
-            {{ item.label }}
+        <checked-mask :value="innerType === item.value" position="lt">
+          <view class="flex flex-col items-center justify-between rounded-lg mb-filled-bg px-5 py-1">
+            <view class="iconfont text-3xl" :class="[item.icon]" />
+            <view>
+              {{ item.label }}
+            </view>
           </view>
-        </view>
-        <checked-mask :value="innerType === item.value" position="lt" />
+        </checked-mask>
       </view>
     </view>
     <wd-datetime-picker-view v-model="innerDate" :type="innerType" @change="handleDateChange" />

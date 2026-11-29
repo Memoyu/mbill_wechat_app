@@ -111,10 +111,12 @@ function isSelected(bill: IBillPageItem) {
     <view class="h-[60vh] w-full">
       <z-paging v-if="showPaging" ref="paging" v-model="bills" :fixed="false" :default-page-size="15" :refresher-enabled="false" @query="handleQuery">
         <view class="p-2 space-y-2">
-          <view v-for="b in bills" :key="b.billId" class="relative z-1 rounded-lg p-2" @tap.stop="handleSelectBill(b)">
-            <bill-item :bill="b" />
-
-            <checked-mask :value="isSelected(b)" />
+          <view v-for="b in bills" :key="b.billId" @tap.stop="handleSelectBill(b)">
+            <checked-mask :value="isSelected(b)">
+              <view class="p-2">
+                <bill-item :bill="b" />
+              </view>
+            </checked-mask>
           </view>
         </view>
       </z-paging>

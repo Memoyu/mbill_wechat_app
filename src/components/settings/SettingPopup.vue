@@ -182,17 +182,17 @@ function handleThemeColorSelect(index: number) {
     <view class="p-4">
       <!-- 颜色网格 -->
       <view class="grid grid-cols-3 gap-4">
-        <view
-          v-for="(tc, i) in themeColorOptions"
-          :key="i"
-          class="relative aspect-square rounded-xl shadow-sm transition-all duration-200"
-          :style="{ background: tc.primary }"
-          hover-class="scale-95 shadow-md"
-          :hover-start-time="0"
-          :hover-stay-time="200"
-          @tap="handleThemeColorSelect(i)"
-        >
-          <checked-mask :value="currentThemeColor.value === tc.value" position="lt" />
+        <view v-for="(tc, i) in themeColorOptions" :key="i">
+          <checked-mask :value="currentThemeColor.value === tc.value" position="lt">
+            <view
+              class="aspect-square shadow-sm transition-all duration-200"
+              :style="{ background: tc.primary }"
+              hover-class="scale-95 shadow-md"
+              :hover-start-time="0"
+              :hover-stay-time="200"
+              @tap="handleThemeColorSelect(i)"
+            />
+          </checked-mask>
         </view>
       </view>
     </view>
