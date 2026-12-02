@@ -75,25 +75,34 @@ function handleQuery(page: number, size: number) {
                 <text class="i-lucide-filter text-base" @tap="showFilter = true" />
               </template>
             </wd-search>
+
+            <view class="mt-3 flex justify-between text-sm">
+              <view class="flex gap-1">
+                <text>总条数</text>
+                <text class="font-semibold">
+                  {{ total }}
+                </text>
+              </view>
+
+              <view class="flex items-center gap-3">
+                <view class="flex gap-1">
+                  <text>支</text>
+                  <text class="text-expend-color font-semibold">
+                    {{ amountFormat(expend) }}
+                  </text>
+                </view>
+
+                <view class="flex gap-1">
+                  <text>收</text>
+                  <text class="text-income-color font-semibold">
+                    {{ amountFormat(income) }}
+                  </text>
+                </view>
+              </view>
+            </view>
           </view>
         </template>
       </nav-bar>
-
-      <view class="flex items-center gap-3 text-sm">
-        <view class="flex gap-1">
-          <text>支</text>
-          <text class="text-expend-color font-semibold">
-            {{ amountFormat(expend) }}
-          </text>
-        </view>
-
-        <view class="flex gap-1">
-          <text>收</text>
-          <text class="text-income-color font-semibold">
-            {{ amountFormat(income) }}
-          </text>
-        </view>
-      </view>
     </template>
 
     <view>
