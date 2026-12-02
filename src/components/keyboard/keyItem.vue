@@ -31,7 +31,7 @@ function handleTap() {
     @tap="handleTap"
   >
     <view
-      class="h-12 flex items-center justify-center rounded-lg bg-white text-lg font-semibold dark:bg-black/10"
+      class="h-12 flex items-center justify-center rounded-lg mb-block-bg text-lg font-semibold"
       :class="[props.value.emphasize ? 'keyboard-key-emphasize' : '']"
       hover-class="!dark:bg-[var(--wot-primary-8)] !bg-[var(--wot-primary-4)] !scale-94 transform-origin-center"
       :hover-start-time="0"
@@ -61,7 +61,7 @@ function handleTap() {
 }
 
 .keyboard-key-emphasize {
-  @apply: dark:bg-[var(--wot-primary-9)] bg-[var(--wot-primary-3)];
+  @apply: dark:bg-[var(--wot-primary-10)] bg-[var(--wot-primary-3)];
   font-weight: 400;
 }
 

@@ -270,7 +270,7 @@ function handleDelLongPress() {
 
 <style lang="scss">
 .keyboard {
-  @apply: rounded-t-lg bg-gray-100 dark:bg-[var(--wot-dark-background6)] text-black dark:text-white;
+  @apply: rounded-t-lg bg-gray-100 dark:bg-gray-900;
   -webkit-user-select: none;
   user-select: none;
 }

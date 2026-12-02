@@ -6,7 +6,7 @@ import { getRect } from '@wot-ui/ui/common/util'
 import dayjs from 'dayjs'
 import { getAddressInfo } from '@/api/aggregation'
 import { getBill } from '@/api/bill'
-import { useIndexBillStore, useLedgerStore, useSettingsStore } from '@/store'
+import { useAccountStore, useCategoryStore, useIndexBillStore, useLedgerStore, useSettingsStore } from '@/store'
 import { formatDate, systemInfo } from '@/utils'
 
 definePage({
@@ -21,6 +21,8 @@ const loading = useGlobalLoading()
 const ledgerStore = useLedgerStore()
 const settingsStore = useSettingsStore()
 const indexBillStore = useIndexBillStore()
+const categoryStore = useCategoryStore()
+const accountStore = useAccountStore()
 
 const typeOptions = ['支出', '收入']
 const showLedgers = ref(false)
@@ -57,12 +59,14 @@ onLoad((options: any) => {
   isCreate.value = !options.id
   // console.log('账单id', options.id, isCreate.value)
   initBill()
+  categoryStore.loadCategories()
+  accountStore.loadAccounts()
 })
 
 onMounted(() => {
   calcFixedHeight()
-
   initAddress()
+  initAccount()
 })
 
 function initBill() {
@@ -99,7 +103,7 @@ function calcFixedHeight() {
       getRect('#TOP_NAVBAR', false, proxy),
       getRect('#BOTTOM_INPUT', false, proxy),
     ]).then(([navRect, inputRect]) => {
-      cpHeight.value = systemInfo.windowHeight - (navRect.height + inputRect.height)
+      cpHeight.value = systemInfo.windowHeight - ((navRect.height ?? 0) + (inputRect.height ?? 0))
       // console.log(navRect, inputRect, cpHeight.value, 'cpHeight')
     })
   })
@@ -112,6 +116,26 @@ function initAddress() {
   if (!settingsStore.address)
     return
   getAddress()
+}
+
+/**
+ * 初始化默认账户
+ */
+function initAccount() {
+  if (accountStore.list.length < 1)
+    return
+
+  let dac = accountStore.list[0]
+  if (accountStore.tops.length > 0) {
+    dac = accountStore.tops[0]
+    const acp = accountStore.list.find(item => item.accountId === dac.parentId)
+    // console.log(acp)
+    if (acp) {
+      dac.name = `${acp.name}-${dac.name}`
+    }
+  }
+
+  bill.value.account = dac
 }
 
 /**
