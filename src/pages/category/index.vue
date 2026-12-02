@@ -2,6 +2,7 @@
 import type { ICategory } from '@/api/types/category'
 import type { IIcon } from '@/api/types/icon'
 import type { ActionGroup, ActionItem } from '@/typings'
+import { getRect } from '@wot-ui/ui/common/util'
 import { useCategoryStore } from '@/store'
 import { BillTypeEnum } from '@/typings'
 import { systemInfo } from '@/utils'
@@ -12,7 +13,7 @@ definePage({
     navigationBarTitleText: '分类管理',
   },
 })
-
+const { proxy } = getCurrentInstance() as any
 const toast = useGlobalToast()
 const categoryStore = useCategoryStore()
 
@@ -91,9 +92,9 @@ onMounted(() => {
   // 进入管理页面重新加载一下数据
   categoryStore.loadCategories()
   nextTick(() => {
-    uni.createSelectorQuery().select('#TOP_NAVBAR').boundingClientRect((data: any) => {
-      scrollHeight.value = systemInfo.windowHeight - (data.height + 16) // 16为外层view的padding
-    }).exec()
+    getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
+      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+    })
   })
   initCategoryComponent()
 })
@@ -276,7 +277,7 @@ function handleDelete() {
   <draw-background2 />
   <nav-bar id="TOP_NAVBAR" :actions="navActions" title="分类管理">
     <template #suffix-action>
-      <view class="mb-active-bg max-w-max rounded-full px-2 py-1">
+      <view class="rounded-full mb-active-bg px-2 py-1">
         <segmented v-model="type" :gap="6" :options="typeActions" />
       </view>
     </template>

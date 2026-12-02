@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { IBillSummaryTag } from '@/api/types/bill'
 import { billOptions } from '@/typings'
-import { getBillColor } from '@/utils'
+import { getTypeTextColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -100,11 +100,11 @@ function changeTagSummary() {
           </text>
         </view>
         <view class="flex flex-col">
-          <view class="flex space-x-1" :style="{ color: getBillColor(0) }">
+          <view class="flex space-x-1" :class="getTypeTextColor(0)">
             <text>支:</text>
             <wd-text :text="item.expend" mode="price" />
           </view>
-          <view class="flex space-x-1" :style="{ color: getBillColor(1) }">
+          <view class="flex space-x-1" :class="getTypeTextColor(1)">
             <text>收:</text>
             <wd-text :text="item.income" mode="price" />
           </view>

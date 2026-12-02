@@ -2,6 +2,7 @@
 import type { IAccount } from '@/api/types/account'
 import type { IIcon } from '@/api/types/icon'
 import type { ActionGroup, ActionItem } from '@/typings'
+import { getRect } from '@wot-ui/ui/common/util'
 import { useAccountStore } from '@/store'
 import { systemInfo } from '@/utils'
 
@@ -11,7 +12,7 @@ definePage({
     navigationBarTitleText: '账户管理',
   },
 })
-
+const { proxy } = getCurrentInstance() as any
 const toast = useGlobalToast()
 const accountStore = useAccountStore()
 
@@ -75,9 +76,9 @@ onMounted(() => {
   // 进入管理页面重新加载一下数据
   accountStore.loadAccounts()
   nextTick(() => {
-    uni.createSelectorQuery().select('#TOP_NAVBAR').boundingClientRect((data: any) => {
-      scrollHeight.value = systemInfo.windowHeight - (data.height + 16) // 16为外层view的padding
-    }).exec()
+    getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
+      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+    })
   })
 })
 

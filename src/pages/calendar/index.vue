@@ -1,10 +1,11 @@
 <script lang="ts" setup>
-import type { IBillDateGroup, IBillSummaryAmount } from '@/api/types/bill'
+import type { IBillDateGroupItem, IBillSummaryAmount } from '@/api/types/bill'
+import { getRect } from '@wot-ui/ui/common/util'
 import dayjs from 'dayjs'
 import _ from 'lodash'
-import { pageBill, summaryAmountBill } from '@/api/bill'
+import { groupPageBill, summaryAmountBill } from '@/api/bill'
 import { useSettingsStore } from '@/store'
-import { amountFormat, getBillColor, systemInfo } from '@/utils'
+import { amountFormat, getTypeTextColor, mergeSourceGroup, systemInfo } from '@/utils'
 
 definePage({
   style: {
@@ -15,6 +16,7 @@ definePage({
 
 const { proxy } = getCurrentInstance() as any
 
+const loading = useGlobalLoading()
 const settingsStore = useSettingsStore()
 
 const summaryCache: Array<{ date: number, data: IBillSummaryAmount }> = []
@@ -29,7 +31,7 @@ const navbarHeight = ref(0)
 const calendarHeight = ref(0)
 const calendarPaging = ref()
 const listPaging = ref()
-const groups = ref<IBillDateGroup[]>([])
+const groups = ref<IBillDateGroupItem[]>([])
 const monthSummary = ref<IBillSummaryAmount> ({
   summary: {
     date: '',
@@ -72,10 +74,10 @@ onMounted(() => {
 
 function initNavbarHeight() {
   nextTick(() => {
-    uni.createSelectorQuery().in(proxy).select('#TOP_NAVBAR').boundingClientRect((nav: any) => {
+    getRect('#TOP_NAVBAR', false, proxy).then((rect) => {
       // console.log(nav, 'TOP_NAVBAR')
-      navbarHeight.value = nav?.height ?? 122
-    }).exec()
+      navbarHeight.value = rect?.height ?? 122
+    })
   })
 }
 
@@ -136,11 +138,12 @@ async function getSummaryAmountBill(forced: boolean = false) {
 
 function handleListQuery(page: number, size: number) {
   // console.log(page, size, 'handleQuery')
+  loading.loading('数据加载...')
   if (page === 1) {
     groups.value = []
   }
 
-  pageBill({
+  groupPageBill({
     beginDate: dayjs(date.value).format('YYYY-MM-DD 00:00:00'),
     endDate: dayjs(date.value).format('YYYY-MM-DD 23:59:59'),
     ledgerIds: config.value.ledgers,
@@ -148,27 +151,12 @@ function handleListQuery(page: number, size: number) {
     page,
   }).then((res) => {
     // 组合数据
-    let items: IBillDateGroup[] = []
-    if (groups.value.length === 0) {
-      items = res.items
-    }
-    else {
-      for (let i = 0; i < res.items.length; i++) {
-        const g = res.items[i]
-        const target = groups.value.find(i => dayjs(i.date).isSame(dayjs(g.date), 'date'))
-        if (target) {
-          target.items.push(...g.items)
-          target.items.sort((a, b) => dayjs(a.date).isBefore(dayjs(b.date)) ? 1 : -1)
-        }
-        else {
-          items.push(g)
-        }
-      }
-    }
-
+    const items = mergeSourceGroup(groups.value, res.items)
     listPaging.value.completeByNoMore(items, page * size >= res.total)
   }).catch((res) => {
     listPaging.value.complete(false)
+  }).finally(() => {
+    loading.close()
   })
 }
 </script>
@@ -199,20 +187,20 @@ function handleListQuery(page: number, size: number) {
       <view class="mt-2 w-full flex items-center gap-2 text-sm">
         <view class="flex gap-1">
           <text>支</text>
-          <text :style="{ color: getBillColor(0) }">
+          <text :class="getTypeTextColor(0)">
             {{ amountFormat(monthSummary.summary.expend) }}
           </text>
         </view>
 
         <view class="flex gap-1">
           <text>收</text>
-          <text :style="{ color: getBillColor(1) }">
+          <text :class="getTypeTextColor(1)">
             {{ amountFormat(monthSummary.summary.income) }}
           </text>
         </view>
         <view class="flex gap-1">
           <text>余</text>
-          <text class="text-[var(--mbill-surplus-color)]">
+          <text :class="getTypeTextColor(-1)">
             {{ amountFormat(monthSummary.summary.surplus) }}
           </text>
         </view>
@@ -223,7 +211,7 @@ function handleListQuery(page: number, size: number) {
   <view :style="{ height: `${contentHeight}px` }" class="w-full pt-3">
     <z-paging ref="calendarPaging" :fixed="false" refresher-only @query="handleCalendarQuery">
       <!-- 日历组件 -->
-      <view class="mb-block-bg mx-3 rounded-3xl p-2">
+      <view class="mx-3 rounded-3xl mb-block-bg p-2">
         <calendar v-model="date" v-model:month="month" :data="monthSummary" @change="handleMonthChange" @selected="handleDateChange" @heightchange="handleCalHeightChange" />
       </view>
     </z-paging>
@@ -231,7 +219,7 @@ function handleListQuery(page: number, size: number) {
     <!-- 浮窗展示账单列表 -->
     <wd-floating-panel :anchors="anchors" :content-draggable="false" @height-change="handelFloatingHeightChange">
       <z-paging ref="listPaging" v-model="groups" :height="`${pagingHeight}px`" :fixed="false" :refresher-enabled="false" :default-page-size="15" @query="handleListQuery">
-        <bill-list-view :groups="groups" fixed-date-format />
+        <bill-list-view :groups="groups" fixed-date-format show-summary />
       </z-paging>
     </wd-floating-panel>
   </view>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ITag } from '@/api/types/tag'
 import type { ActionGroup, ActionItem } from '@/typings'
+import { getRect } from '@wot-ui/ui/common/util'
 import { useTagStore } from '@/store'
 import { systemInfo } from '@/utils'
 
@@ -10,9 +11,8 @@ definePage({
     navigationBarTitleText: '标签管理',
   },
 })
-
+const { proxy } = getCurrentInstance() as any
 const tagStore = useTagStore()
-
 const toast = useGlobalToast()
 
 const editShow = ref(false)
@@ -67,9 +67,9 @@ onMounted(() => {
   // 进入管理页面重新加载一下数据
   tagStore.loadTags()
   nextTick(() => {
-    uni.createSelectorQuery().select('#TOP_NAVBAR').boundingClientRect((data: any) => {
-      scrollHeight.value = systemInfo.windowHeight - (data.height + 16) // 16为外层view的padding
-    }).exec()
+    getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
+      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+    })
   })
 })
 
@@ -255,7 +255,7 @@ function handleDelete() {
               @tap="data => handleChildItemTap(listItem, data)"
             >
               <template #content="{ gridItem }">
-                <view class="mb-active-bg flex items-center justify-center px-1.5 py-2">
+                <view class="flex items-center justify-center mb-active-bg px-1.5 py-2">
                   <view class="tag-item-title line-clamp-1 text-nowrap">
                     {{ gridItem.name }}
                   </view>

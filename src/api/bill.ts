@@ -1,4 +1,4 @@
-import type { IBill, IBillDateGroup, IBillPageItem, IBillPageQuery, IBillSearchQuery, IBillSummaryAccount, IBillSummaryAccountQuery, IBillSummaryAmount, IBillSummaryAmountQuery, IBillSummaryCategory, IBillSummaryCategoryQuery, IBillSummaryTag, IBillSummaryTagQuery, ICreateBill, IEditRefundBill, IRefundBill, IRelatedBill, IRelationBill, IUpdateBill } from './types/bill'
+import type { IBill, IBillDateGroupItem, IBillPageItem, IBillPageQuery, IBillSearchGroup, IBillSearchQuery, IBillSummaryAccount, IBillSummaryAccountQuery, IBillSummaryAmount, IBillSummaryAmountQuery, IBillSummaryCategory, IBillSummaryCategoryQuery, IBillSummaryTag, IBillSummaryTagQuery, ICreateBill, IEditRefundBill, IRefundBill, IRelatedBill, IRelationBill, IUpdateBill } from './types/bill'
 import type { IPageResult } from './types/common'
 import { http } from '@/utils/http'
 
@@ -34,7 +34,15 @@ export function getBill(billId: string) {
  * 账单分页
  */
 export function pageBill(query: IBillPageQuery) {
-  return http.get<IPageResult<IBillDateGroup>>('bill/page', query)
+  return http.get<IPageResult<IBillPageItem>>('bill/page', query)
+}
+
+/**
+ * 账单分页
+ */
+export function groupPageBill(query: IBillPageQuery) {
+  query.isGroup = true
+  return http.get<IPageResult<IBillDateGroupItem>>('bill/page', query)
 }
 
 /**
@@ -42,6 +50,14 @@ export function pageBill(query: IBillPageQuery) {
  */
 export function searchBill(query: IBillSearchQuery) {
   return http.get<IPageResult<IBillPageItem>>('bill/search', query)
+}
+
+/**
+ * 账单搜索
+ */
+export function groupSearchBill(query: IBillSearchQuery) {
+  query.isGroup = true
+  return http.get<IBillSearchGroup>('bill/search', query)
 }
 
 /**

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { IBillSummaryAccount } from '@/api/types/bill'
 import { billOptions } from '@/typings'
-import { getBillColor } from '@/utils'
+import { getTypeColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -93,7 +93,7 @@ function changeAccountSummary() {
                 {{ item.percent }}%
               </text>
             </view>
-            <wd-text :text="item.amount" mode="price" :color="getBillColor(type)" />
+            <wd-text :text="item.amount" mode="price" :color="getTypeColor(type)" />
           </view>
           <wd-progress :percentage="item.percent" hide-text />
         </view>

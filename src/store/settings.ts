@@ -1,5 +1,6 @@
 import type { BillTypeEnum } from '@/typings'
 import { defineStore } from 'pinia'
+import { getEnvPersistName } from '@/utils'
 import { useLedgerPickerStore } from './ledgerPicker'
 
 interface State {
@@ -43,7 +44,7 @@ const initState: State = {
 
 // 配置
 export const useSettingsStore = defineStore(
-  'settings',
+  getEnvPersistName('settings'),
   () => {
     const ledgerPickerStore = useLedgerPickerStore()
     const state = reactive({ ...initState, calendar: { ...initState.calendar, ledgers: ledgerPickerStore.selecteds } })

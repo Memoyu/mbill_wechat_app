@@ -89,10 +89,7 @@ function handleLedgerClick(ledger: ILedger) {
     <view class="px-2">
       <scroll-view scroll-y class="h-full">
         <view class="p-2 space-y-1.5">
-          <view
-            v-for="ledger in ledgers" :key="ledger.ledgerId"
-            @tap="handleLedgerClick(ledger)"
-          >
+          <view v-for="ledger in ledgers" :key="ledger.ledgerId" class="rounded-lg" @tap="handleLedgerClick(ledger)">
             <checked-mask :value="isSelected(ledger)">
               <view class="flex items-center truncate mb-block-bg p-3 text-sm">
                 {{ ledger.name }}

@@ -117,23 +117,21 @@ defineExpose({ scrollIntoView })
         :throttle="false"
       >
         <view class="grid grid-cols-5 gap-2 px-1 py-2">
-          <view
-            v-for="icon in catalog.icons"
-            :key="icon.path"
-            class="flex items-center justify-center"
-          >
-            <checked-mask rounded="full" :value="selected === icon.id" :show-check="false" :show-bg="false">
-              <view
-                :id="`ICON-ITEM-${icon.id}`"
-                class="h-32px"
-                hover-class="scale-95 shadow-md"
-                :hover-start-time="0"
-                :hover-stay-time="200"
-                @tap="handleIconClick(icon)"
-              >
-                <wd-img :width="32" :height="32" :src="icon.url" round :lazy-load="true" />
-              </view>
-            </checked-mask>
+          <view v-for="icon in catalog.icons" :key="icon.path" class="flex items-center justify-center">
+            <view class="rounded-full">
+              <checked-mask :value="selected === icon.id" :show-check="false" :show-bg="false">
+                <view
+                  :id="`ICON-ITEM-${icon.id}`"
+                  class="h-32px"
+                  hover-class="scale-95 shadow-md"
+                  :hover-start-time="0"
+                  :hover-stay-time="200"
+                  @tap="handleIconClick(icon)"
+                >
+                  <wd-img :width="32" :height="32" :src="icon.url" round :lazy-load="true" />
+                </view>
+              </checked-mask>
+            </view>
           </view>
         </view>
       </scroll-view>

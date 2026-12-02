@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { getEnvPersistName } from '@/utils'
 import { useLedgerStore } from './ledger'
 
 // 初始化状态
@@ -11,7 +12,7 @@ const initState: {
 }
 
 export const useLedgerPickerStore = defineStore(
-  'ledger-picker',
+  getEnvPersistName('ledger-picker'),
   () => {
     const toast = useGlobalToast()
     const ledgerStore = useLedgerStore()

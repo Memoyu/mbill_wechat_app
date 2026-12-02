@@ -150,23 +150,21 @@ function handleQuery() {
   <view v-if="mounted" :style="{ height: `${contentHeight}px` }" class="w-full">
     <z-paging ref="paging" :fixed="false" refresher-only @query="handleQuery">
       <template #top>
-        <view class="mb-backdrop-blur-bg z-5 py-3">
+        <view class="mb-backdrop-blur-bg px-2 py-3">
           <!-- 月份选择器 -->
-          <view class="px-2">
-            <segmented v-model="active" :gap="8" :options="options" @scrolltolower="handleScrollToLower">
-              <template #content="{ option }">
-                <view class="mb-active-bg flex flex-col justify-center rounded-xl px-3 py-4">
-                  <view class="flex items-end">
-                    <text class="text-base font-semibold">
-                      {{ option.value.substring(5) }}
-                    </text>
-                    <text>月</text>
-                  </view>
-                  <text class="text-12px">{{ option.value.substring(0, 4) }}</text>
+          <segmented v-model="active" :gap="8" :options="options" @scrolltolower="handleScrollToLower">
+            <template #content="{ option }">
+              <view class="flex flex-col justify-center rounded-xl mb-filled-bg px-3 py-4">
+                <view class="flex items-end">
+                  <text class="text-base font-semibold">
+                    {{ option.value.substring(5) }}
+                  </text>
+                  <text>月</text>
                 </view>
-              </template>
-            </segmented>
-          </view>
+                <text class="text-12px">{{ option.value.substring(0, 4) }}</text>
+              </view>
+            </template>
+          </segmented>
         </view>
       </template>
 

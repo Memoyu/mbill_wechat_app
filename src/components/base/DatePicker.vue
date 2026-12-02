@@ -67,12 +67,7 @@ function handleConfirm() {
 <template>
   <bottom-popup v-model="show" auto-height @confirm="handleConfirm">
     <view v-if="chooseType" class="flex items-center justify-between px-7 pb-3 pt-2">
-      <view
-        v-for="item in types"
-        :key="item.value"
-        class="relative"
-        @tap="innerType = item.value as DateTimeType"
-      >
+      <view v-for="item in types" :key="item.value" class="rounded-lg" @tap="innerType = item.value as DateTimeType">
         <checked-mask :value="innerType === item.value" position="lt">
           <view class="flex flex-col items-center justify-between rounded-lg mb-filled-bg px-5 py-1">
             <view class="iconfont text-3xl" :class="[item.icon]" />

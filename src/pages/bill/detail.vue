@@ -4,7 +4,7 @@ import type { ActionItem } from '@/typings'
 import dayjs from 'dayjs'
 import { getBill, getRelatedBill, relationBill } from '@/api/bill'
 import { useIndexBillStore } from '@/store'
-import { getBillColor } from '@/utils'
+import { getTypeColor } from '@/utils'
 
 definePage({
   style: {
@@ -152,7 +152,7 @@ function handleRelatedBillTap(bill: IBill) {
 
       <view class="bill-header-box">
         <!-- 金额 -->
-        <wd-text :text="bill.amount" mode="price" size="23px" :color="getBillColor(bill.type)" bold />
+        <wd-text :text="bill.amount" mode="price" size="23px" :color="getTypeColor(bill.type)" bold />
 
         <!-- 退款 -->
         <view v-if="bill.refundAmount > 0" class="flex items-center space-x-2">
@@ -218,7 +218,7 @@ function handleRelatedBillTap(bill: IBill) {
           <text class="bill-bottom-box-item-title">标签</text>
           <view class="relative overflow-hidden">
             <view class="hide-view-scrollbar flex overflow-x-auto space-x-2">
-              <view v-for="tag in bill.tags" :key="tag.tagId" class="mb-filled-bg flex-shrink-0 rounded-md px-2 py-1 text-xs">
+              <view v-for="tag in bill.tags" :key="tag.tagId" class="flex-shrink-0 rounded-md mb-filled-bg px-2 py-1 text-xs">
                 {{ tag.name }}
               </view>
             </view>
@@ -247,14 +247,14 @@ function handleRelatedBillTap(bill: IBill) {
           <view>
             收
           </view>
-          <wd-text :text="relatedBill.income" mode="price" :color="getBillColor(1)" bold />
+          <wd-text :text="relatedBill.income" mode="price" :color="getTypeColor(1)" bold />
         </view>
 
         <view class="flex gap-2">
           <view>
             支
           </view>
-          <wd-text :text="relatedBill.expend" mode="price" :color="getBillColor(0)" bold />
+          <wd-text :text="relatedBill.expend" mode="price" :color="getTypeColor(0)" bold />
         </view>
       </view>
     </view>
@@ -273,7 +273,7 @@ function handleRelatedBillTap(bill: IBill) {
                     {{ item.category.name }}
                   </view>
                 </view>
-                <wd-text :text="item.amount" mode="price" :color="getBillColor(item.type)" bold />
+                <wd-text :text="item.amount" mode="price" :color="getTypeColor(item.type)" bold />
               </view>
               <view class="bill-related-box-item">
                 <text class="font-bold">{{ dayjs(item.date).format('YYYY年MM月DD日 HH:mm') }}</text>
@@ -284,7 +284,7 @@ function handleRelatedBillTap(bill: IBill) {
               </view>
               <view v-if="item.tags && item.tags.length > 0" class="bill-related-box-item">
                 <view class="hide-view-scrollbar flex overflow-x-auto space-x-2">
-                  <view v-for="tag in item.tags" :key="tag.tagId" class="mb-active-bg z-1 flex-shrink-0 rounded-md px-2 py-1 text-xs">
+                  <view v-for="tag in item.tags" :key="tag.tagId" class="z-1 flex-shrink-0 rounded-md mb-active-bg px-2 py-1 text-xs">
                     {{ tag.name }}
                   </view>
                 </view>

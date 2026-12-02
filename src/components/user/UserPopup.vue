@@ -2,7 +2,7 @@
 import dayjs from 'dayjs'
 import { uploadAvatar } from '@/api/common'
 import { useIndexBillStore, useUserStore } from '@/store'
-import { amountFormat, getBillColor } from '@/utils'
+import { amountFormat, getTypeTextColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -129,7 +129,7 @@ function handleSummaryRefresh() {
           <view class="flex justify-between">
             <view class="flex flex-col">
               <text>结余</text>
-              <text class="text-xl text-[var(--mbill-surplus-color)] font-semibold">
+              <text class="text-xl font-semibold" :class="getTypeTextColor(-1)">
                 {{ amountFormat(summary.surplus) }}
               </text>
             </view>
@@ -138,13 +138,13 @@ function handleSummaryRefresh() {
             <view class="flex flex-col gap-3">
               <view class="flex gap-1">
                 <text>支</text>
-                <text class="font-bold" :style="{ color: getBillColor(0) }">
+                <text class="font-bold" :class="getTypeTextColor(0)">
                   {{ amountFormat(summary.expend) }}
                 </text>
               </view>
               <view class="flex gap-1">
                 <text>收</text>
-                <text class="font-bold" :style="{ color: getBillColor(1) }">
+                <text class="font-bold" :class="getTypeTextColor(1)">
                   {{ amountFormat(summary.income) }}
                 </text>
               </view>
@@ -155,13 +155,13 @@ function handleSummaryRefresh() {
             <view class="flex flex-col justify-end gap-3">
               <view class="flex gap-1">
                 <text>日均支出</text>
-                <text class="font-bold" :style="{ color: getBillColor(0) }">
+                <text class="font-bold" :class="getTypeTextColor(0)">
                   {{ amountFormat(summary.expendAvg) }}
                 </text>
               </view>
               <view class="flex gap-1">
                 <text>日均收入</text>
-                <text class="font-bold" :style="{ color: getBillColor(0) }">
+                <text class="font-bold" :class="getTypeTextColor(0)">
                   {{ amountFormat(summary.incomeAvg) }}
                 </text>
               </view>
@@ -170,13 +170,13 @@ function handleSummaryRefresh() {
             <view class="flex flex-col justify-end gap-3">
               <view class="flex gap-1">
                 <text>最高支出</text>
-                <text class="font-bold" :style="{ color: getBillColor(0) }">
+                <text class="font-bold" :class="getTypeTextColor(0)">
                   {{ amountFormat(summary.expendHighest) }}
                 </text>
               </view>
               <view class="flex gap-1">
                 <text>最高收入</text>
-                <text class="font-bold" :style="{ color: getBillColor(0) }">
+                <text class="font-bold" :class="getTypeTextColor(0)">
                   {{ amountFormat(summary.incomeHighest) }}
                 </text>
               </view>
@@ -188,7 +188,7 @@ function handleSummaryRefresh() {
       <view class="user-block !px-2">
         <wd-grid :column="4">
           <wd-grid-item v-for="item in actions" :key="item.title" @tap="item.action">
-            <view class="mb-active-bg z-1 flex flex-col items-center rounded-2xl p-2">
+            <view class="z-1 flex flex-col items-center rounded-2xl mb-active-bg p-2">
               <text class="my-icons text-3xl" :class="[item.icon]" />
               <text class="text-xs">{{ item.title }}</text>
             </view>

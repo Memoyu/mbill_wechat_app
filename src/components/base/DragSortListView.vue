@@ -4,6 +4,7 @@
  * sortList 为排序后的数据列表，主要用做顺序的基准，更新后不触发渲染
  */
 <script lang="ts" setup>
+import { getRect } from '@wot-ui/ui/common/util'
 import { useTouch } from '@wot-ui/ui/composables/useTouch'
 import { omit } from '@/utils'
 
@@ -60,8 +61,6 @@ const targetId = ref('')
 const currentId = ref('')
 const animation = ref(false)
 
-const initHeights: any = {}
-
 const dragDirection = ref<'upward' | 'down'>()
 
 const computedAreaHeight = computed(() => {
@@ -74,6 +73,9 @@ const computedAreaHeight = computed(() => {
 
 watch(() => props.list, (newList) => {
   // console.log(newList, 'list change')
+  if (!newList || newList.length === 0)
+    return
+
   initList(newList)
   calculateItemSize()
 }, { immediate: true, deep: true })
@@ -160,17 +162,11 @@ function initShowItem(item: any) {
 function calculateItemSize() {
   // 不加setTimeout算出来的宽度会不准，不明觉厉
   setTimeout(() => {
-    let minHeight = 100;
+    let minHeight = 100
     // 获取原始项高度
-    (props.expand
-      ? uni.createSelectorQuery().in(proxy).select('.dragListSlotTitle')
-      : uni.createSelectorQuery().in(proxy).select('.dragListSlotContent')).boundingClientRect((top: any) => {
-      // console.log(res, 'init height')
-
-      if (top) {
-        minHeight = top.height!
-      }
-
+    getRect(props.expand ? '.dragListSlotTitle' : '.dragListSlotContent', false, proxy).then((topRect) => {
+      // console.log(topRect, 'init height')
+      minHeight = topRect.height!
       showList.value.map((item) => {
         item.minHeight = minHeight
         item.height = getItemHeight(item.drag_id)
@@ -179,7 +175,9 @@ function calculateItemSize() {
       })
 
       updateAreaHeight()
-    }).exec()
+    }).catch((err) => {
+      console.error(err)
+    })
   }, 0)
 
   // 因为存在展开状态，展开内容会动态变更，需要延迟更新展开的组件的高度
@@ -293,13 +291,11 @@ function setExpand(item: DragSortShowItem) {
 }
 
 function updateItemMaxHeight(item: DragSortShowItem, invoke?: () => void) {
-  uni.createSelectorQuery().in(proxy).select(`#dragContent${item.drag_id}`).boundingClientRect((res: any) => {
-    // console.log(res, 'updateItemMaxHeight')
-    if (!res)
-      return
-    item.maxHeight = res.height
+  getRect(`#dragContent${item.drag_id}`, false, proxy).then((contentRect) => {
+    // console.log(contentRect, 'updateItemMaxHeight')
+    item.maxHeight = contentRect.height
     invoke && invoke()
-  }).exec()
+  })
 }
 
 function updateAllItemMaxHeight() {

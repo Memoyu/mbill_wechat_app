@@ -88,7 +88,7 @@ function isSelected(ledger: ILedger) {
   >
     <template #action>
       <view class="flex items-center space-x-4">
-        <view v-if="!single" class="title-icon-box" @tap="handleAllSelectClick">
+        <view v-if="!single" class="title-icon-box !px-4" @tap="handleAllSelectClick">
           <wd-icon name="check" />
           <text class="ml-2">全选</text>
         </view>
@@ -104,9 +104,9 @@ function isSelected(ledger: ILedger) {
 
     <view class="relative p-3">
       <view class="grid grid-cols-2 gap-3">
-        <view v-for="leg in ledgers" :key="leg.ledgerId" @tap="handleLedgerItemClick(leg)">
-          <view class="relative rounded-lg mb-block-bg transition-all duration-200">
-            <checked-mask :value="isSelected(leg)" position="lt">
+        <view v-for="leg in ledgers" :key="leg.ledgerId" class="rounded-lg mb-block-bg" @tap="handleLedgerItemClick(leg)">
+          <checked-mask :value="isSelected(leg)" position="lt">
+            <view class="relative overflow-hidden">
               <!-- 账簿封面 -->
               <view class="aspect-[5/4] bg-gradient-to-br">
                 <!-- 装饰元素容器 -->
@@ -162,8 +162,8 @@ function isSelected(ledger: ILedger) {
                   </wd-avatar-group>
                 </view>
               </view>
-            </checked-mask>
-          </view>
+            </view>
+          </checked-mask>
         </view>
       </view>
     </view>
@@ -172,7 +172,7 @@ function isSelected(ledger: ILedger) {
 
 <style lang="scss" scoped>
 .title-icon-box {
-  @apply: flex items-center justify-center rounded-full bg-gray-50 py-2 px-4;
+  @apply: flex items-center justify-center rounded-full mb-active-bg p-2.5;
 }
 .title-icon {
   @apply: text-20px text-gray-700;

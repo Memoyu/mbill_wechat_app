@@ -168,7 +168,7 @@ function showItem(index: number) {
         </view>
         <wd-radio-group v-model="filter.dateType" allow-uncheck type="button" @change="handleDateTypeChange">
           <wd-radio value="0">
-            近1周
+            近7天
           </wd-radio>
           <wd-radio value="1">
             近1月
@@ -181,11 +181,11 @@ function showItem(index: number) {
           </wd-radio>
         </wd-radio-group>
         <view class="flex items-center justify-between">
-          <wd-input v-model="filter.beginDate" placeholder="起始时间" readonly @tap="handleDateRange(0)" />
+          <wd-input v-model="filter.beginDate" placeholder="起始时间" custom-class="rounded-md" readonly @tap="handleDateRange(0)" />
           <view class="px-4">
             -
           </view>
-          <wd-input v-model="filter.endDate" placeholder="截止时间" readonly @tap="handleDateRange(1)" />
+          <wd-input v-model="filter.endDate" placeholder="截止时间" custom-class="rounded-md" readonly @tap="handleDateRange(1)" />
         </view>
       </view>
 
@@ -194,8 +194,8 @@ function showItem(index: number) {
         <view class="filter-content-title">
           所属账本
         </view>
-        <view class="rounded-sm bg-[var(--wot-input-bg)] p-3" @tap="showLedger = true">
-          <text v-if="!filter.ledgerNames || filter.ledgerNames.length <= 0" class="text-[#b1b4bf]">账本</text>
+        <view class="filter-content-input" @tap="showLedger = true">
+          <text v-if="!filter.ledgerNames || filter.ledgerNames.length <= 0" class="text-empty">账本</text>
           <text v-else class="line-clamp-1">{{ filter.ledgerNames }}</text>
         </view>
       </view>
@@ -205,8 +205,8 @@ function showItem(index: number) {
         <view class="filter-content-title">
           账单分类
         </view>
-        <view class="rounded-sm bg-[var(--wot-input-bg)] p-3" @tap="showCategory = true">
-          <text v-if="!filter.categoryNames || filter.categoryNames.length <= 0" class="text-[#b1b4bf]">分类</text>
+        <view class="filter-content-input" @tap="showCategory = true">
+          <text v-if="!filter.categoryNames || filter.categoryNames.length <= 0" class="text-empty">分类</text>
           <text v-else class="line-clamp-1">{{ filter.categoryNames }}</text>
         </view>
       </view>
@@ -216,8 +216,8 @@ function showItem(index: number) {
         <view class="filter-content-title">
           账单账户
         </view>
-        <view class="rounded-sm bg-[var(--wot-input-bg)] p-3" @tap="showAccount = true">
-          <text v-if="!filter.accountNames || filter.accountNames.length <= 0" class="text-[#b1b4bf]">账户</text>
+        <view class="filter-content-input" @tap="showAccount = true">
+          <text v-if="!filter.accountNames || filter.accountNames.length <= 0" class="text-empty">账户</text>
           <text v-else class="line-clamp-1">{{ filter.accountNames }}</text>
         </view>
       </view>
@@ -227,8 +227,8 @@ function showItem(index: number) {
         <view class="filter-content-title">
           账单标签
         </view>
-        <view class="rounded-sm bg-[var(--wot-input-bg)] p-3" @tap="showTag = true">
-          <text v-if="!filter.tagNames || filter.tagNames.length <= 0" class="text-[#b1b4bf]">标签</text>
+        <view class="filter-content-input" @tap="showTag = true">
+          <text v-if="!filter.tagNames || filter.tagNames.length <= 0" class="text-empty">标签</text>
           <text v-else class="line-clamp-1">{{ filter.tagNames }}</text>
         </view>
       </view>
@@ -239,30 +239,30 @@ function showItem(index: number) {
           账单金额
         </view>
         <view class="flex items-center justify-between">
-          <wd-input v-model="filter.amountMin" type="number" placeholder="最小金额" />
+          <wd-input v-model="filter.amountMin" custom-class="rounded-md" type="number" placeholder="最小金额" />
           <view class="px-4">
             -
           </view>
-          <wd-input v-model="filter.amountMax" type="number" placeholder="最大金额" />
+          <wd-input v-model="filter.amountMax" custom-class="rounded-md" type="number" placeholder="最大金额" />
         </view>
       </view>
     </view>
   </bottom-popup>
 
-  <!-- 日期选择器 -->
-  <wd-datetime-picker v-if="mounted" v-model="pickerDate" v-model:visible="showDate" type="date" @confirm="handleDatePickerConfirm" />
+  <!-- 日期选择器 存在警告：Setting data field "virtualHostStyle" to undefined is invalid. -->
+  <wd-datetime-picker v-model="pickerDate" v-model:visible="showDate" type="date" @confirm="handleDatePickerConfirm" />
 
   <!-- 账本选择器 -->
-  <ledger-list-picker v-if="mounted" v-model="filter.ledgers" v-model:visible="showLedger" @confirm="handleLedgerConfirm" />
+  <ledger-list-picker v-model="filter.ledgers" v-model:visible="showLedger" @confirm="handleLedgerConfirm" />
 
   <!-- 分类选择器 -->
-  <category-list-picker v-if="mounted" v-model="filter.categories" v-model:visible="showCategory" @confirm="handleCategoryConfirm" />
+  <category-list-picker v-model="filter.categories" v-model:visible="showCategory" @confirm="handleCategoryConfirm" />
 
   <!-- 账户选择器 -->
-  <account-list-picker v-if="mounted" v-model="filter.accounts" v-model:visible="showAccount" @confirm="handleAccountConfirm" />
+  <account-list-picker v-model="filter.accounts" v-model:visible="showAccount" @confirm="handleAccountConfirm" />
 
   <!-- 账户选择器 -->
-  <tag-list-picker v-if="mounted" v-model="filter.tags" v-model:visible="showTag" @confirm="handleTagConfirm" />
+  <tag-list-picker v-model="filter.tags" v-model:visible="showTag" @confirm="handleTagConfirm" />
 </template>
 
 <style lang="scss" scoped>
@@ -271,5 +271,12 @@ function showItem(index: number) {
 }
 .filter-content-title {
   @apply font-bold pb-2;
+}
+
+.filter-content-input {
+  @apply rounded-md bg-[var(--wot-filled-oppo)] p-3;
+  .text-empty {
+    @apply text-[#b1b4bf];
+  }
 }
 </style>

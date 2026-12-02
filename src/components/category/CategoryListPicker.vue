@@ -2,7 +2,7 @@
 import type { ICategory } from '@/api/types/category'
 import lodash from 'lodash'
 import { useCategoryStore } from '@/store'
-import { BillTypeEnum } from '@/typings'
+import { billOptions, BillTypeEnum } from '@/typings'
 
 defineOptions({
   options: {
@@ -21,13 +21,13 @@ const visible = defineModel<boolean>('visible')
 
 const categoryStore = useCategoryStore()
 
-const typeActions = ref<string[]>([])
 const type = ref(BillTypeEnum.Expend)
 const expendPickerRef = ref()
 const incomePickerRef = ref()
 const isExpendAllSelected = ref()
 const isIncomeAllSelected = ref()
 const innerSelecteds = ref<string[]>([])
+const typeSegRef = ref()
 
 const expends = computed(() => categoryStore.expends)
 const incomes = computed(() => categoryStore.incomes)
@@ -51,9 +51,9 @@ watch(() => visible.value, (newValue) => {
 })
 
 function handleAfterEnter() {
-  // console.log('handleAfterEnter')
+  console.log('handleAfterEnter')
+  typeSegRef.value.init()
   // 弹窗时赋值，确保分段组件能正常工作
-  typeActions.value = ['支出', '收入']
   // expendPickerRef.value.toggleAll(true)
   // incomePickerRef.value.toggleAll(true)
 }
@@ -112,8 +112,8 @@ function handleAllSelectClick() {
   <bottom-popup v-model="visible" title="分类选择" @confirm="handleConfirm" @after-enter="handleAfterEnter">
     <template #action>
       <view class="flex items-center justify-between">
-        <view class="mb-active-bg max-w-max rounded-full px-2 py-1">
-          <segmented v-model="type" :gap="6" :options="typeActions" />
+        <view class="rounded-full mb-active-bg px-2 py-1">
+          <segmented ref="typeSegRef" v-model="type" :gap="6" :options="billOptions" />
         </view>
         <view
           v-if="showSelectAll"
@@ -130,43 +130,18 @@ function handleAllSelectClick() {
 
     <!-- 分类列表 -->
     <view class="px-2">
-      <wd-tabs v-model="type" animated>
-        <wd-tab key="expend" title="支出" :name="BillTypeEnum.Expend">
-          <list-picker-view
-            v-if="visible && type === BillTypeEnum.Expend"
-            ref="expendPickerRef"
-            v-model="innerSelecteds"
-            :list="expends"
-            check-position="lt"
-            value-key="categoryId"
-            custom-class="h-[50vh]"
-            @change="handleChange"
-          />
-        </wd-tab>
-
-        <wd-tab key="income" title="收入" :name="BillTypeEnum.Income">
-          <list-picker-view
-            v-if="visible && type === BillTypeEnum.Income"
-            ref="incomePickerRef"
-            v-model="innerSelecteds"
-            :list="incomes"
-            check-position="lt"
-            value-key="categoryId"
-            custom-class="h-[50vh]"
-            @change="handleChange"
-          />
-        </wd-tab>
-      </wd-tabs>
+      <list-picker-view
+        ref="expendPickerRef"
+        v-model="innerSelecteds"
+        :list="type === BillTypeEnum.Expend ? expends : incomes"
+        check-position="lt"
+        value-key="categoryId"
+        custom-class="h-[50vh]"
+        @change="handleChange"
+      />
     </view>
   </bottom-popup>
 </template>
 
 <style lang="scss" scoped>
-// 自定义tabs，隐藏nav
-:deep(.wd-tabs) {
-  background: none;
-}
-:deep(.wd-tabs__nav) {
-  display: none;
-}
 </style>

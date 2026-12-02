@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { ILedger } from '@/api/types/ledger'
 import type { ActionGroup, ActionItem } from '@/typings'
+import { getRect } from '@wot-ui/ui/common/util'
 import dayjs from 'dayjs'
 import { getColorByName, gradients } from '@/constants/gradients'
 import { useLedgerStore } from '@/store'
@@ -24,7 +25,7 @@ const navActions: ActionItem[] = [
     action: handleScanAction,
   },
 ]
-
+const { proxy } = getCurrentInstance() as any
 const toast = useGlobalToast()
 const ledgerStore = useLedgerStore()
 
@@ -95,10 +96,9 @@ onMounted(() => {
   // 进入管理页面重新加载一下数据
   ledgerStore.loadLedgers()
   nextTick(() => {
-    uni.createSelectorQuery().select('#TOP_NAVBAR').boundingClientRect((data: any) => {
-      // console.log(data)
-      scrollHeight.value = systemInfo.windowHeight - (data.height + 16) // 16为外层view的padding
-    }).exec()
+    getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
+      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+    })
   })
 })
 
@@ -239,7 +239,7 @@ function handleSortChange(list: ILedger[]) {
     <view class="px-3 py-2">
       <drag-sort-list-view :list="ledgers" :gap="8" key-prop="ledgerId" :height="scrollHeight" @change="handleSortChange">
         <template #content="{ listItem }">
-          <view class="mb-block-bg relative overflow-hidden p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
+          <view class="relative overflow-hidden mb-block-bg p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
             <!-- 账簿封面 -->
             <view class="bg-gradient-to-br">
               <!-- 装饰元素容器 -->
@@ -262,13 +262,13 @@ function handleSortChange(list: ILedger[]) {
                   <text>
                     收入
                   </text>
-                  <text class="ml-2 text-[var(--mbill-income-color)] font-bold">
+                  <text class="ml-2 text-income-color font-bold">
                     {{ listItem.income }}
                   </text>
                   <text class="ml-4">
                     支出
                   </text>
-                  <text class="ml-2 text-[var(--mbill-expend-color)] font-bold">
+                  <text class="ml-2 text-expend-color font-bold">
                     {{ listItem.expend }}
                   </text>
                 </view>

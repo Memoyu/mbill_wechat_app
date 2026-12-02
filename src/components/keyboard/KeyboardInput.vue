@@ -110,6 +110,7 @@ function updateScroll() {
 
 function handleCharItemTap(index: number, event: any) {
   // console.log(index, event, 'handleCharItemTap')
+  index = Math.max(index, 0)
   cursor.value = index
   updateCursorPosition(event)
 }

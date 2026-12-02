@@ -2,7 +2,7 @@
 import type { Key } from './keyItem.vue'
 import type { BillTypeEnum } from '@/typings.js'
 import Decimal from 'decimal.js'
-import { amountFormat, getBillColor } from '@/utils'
+import { amountFormat, getTypeTextColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -242,7 +242,7 @@ function handleDelLongPress() {
 <template>
   <view class="keyboard">
     <view class="mb-2 px-2">
-      <view class="flex text-lg font-semibold" :style="{ color: getBillColor(type) }">
+      <view class="flex text-lg font-semibold" :class="getTypeTextColor(type)">
         <text class="pr-0.5">￥</text>
         <text>{{ amountFormat(amount) }}</text>
       </view>

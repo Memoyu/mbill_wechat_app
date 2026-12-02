@@ -141,10 +141,12 @@ function handleQuery() {
   <view v-if="mounted" :style="{ height: `${contentHeight}px` }" class="w-full">
     <z-paging ref="paging" :fixed="false" refresher-only @query="handleQuery">
       <template #top>
-        <view class="mb-backdrop-blur-bg z-5 px-5 py-3">
+        <view class="z-5 mb-backdrop-blur-bg px-5 py-3">
           <view class="flex items-center justify-between">
             <text class="font-semibold">{{ dateText }}</text>
-            <wd-icon name="filter" size="20px" @tap="showFilter = true" />
+            <action-btn @tap="showFilter = true">
+              <text class="i-lucide-filter" />
+            </action-btn>
           </view>
         </view>
       </template>
@@ -174,7 +176,7 @@ function handleQuery() {
   </view>
 
   <!-- 筛选弹窗 -->
-  <bill-filter-popup v-model="showFilter" height="50vh" :no-show="[0, 2, 6]" @confirm="handleFilterConfirm" />
+  <bill-filter-popup v-model="showFilter" :no-show="[0, 2, 6]" @confirm="handleFilterConfirm" />
 </template>
 
 <style lang="scss" scoped>

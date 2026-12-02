@@ -1,6 +1,6 @@
 import type { DateTimeType } from '@wot-ui/ui/components/wd-datetime-picker-view/types'
 import type { OpUnitType } from 'dayjs'
-import type { IBill, IBillDateGroup, IBillSummaryAmount, IBillSummaryAmountItem, IEditBill } from '@/api/types/bill'
+import type { IBill, IBillDateGroupItem, IBillSummaryAmount, IBillSummaryAmountItem, IEditBill } from '@/api/types/bill'
 import type { BillTypeEnum } from '@/typings'
 import dayjs from 'dayjs'
 import { defineStore } from 'pinia'
@@ -8,14 +8,15 @@ import {
   createBill as fetchCreateBill,
   deleteBill as fetchDeleteBill,
   updateBill as fetchUpdateBill,
-  pageBill,
+  groupPageBill,
   summaryAmountBill,
 } from '@/api/bill'
+import { mergeSourceGroup } from '@/utils'
 import { useLedgerPickerStore } from './ledgerPicker'
 import { useSettingsStore } from './settings'
 
 interface ILoaclBill {
-  group: IBillDateGroup
+  group: IBillDateGroupItem
   groupIdx: number
   bill: IBill
   billIdx: number
@@ -26,7 +27,7 @@ const initState: {
   date: number
   dateType: DateTimeType
   /** 账单列表 */
-  groups: IBillDateGroup[]
+  groups: IBillDateGroupItem[]
   /** 账单金额汇总 */
   summary: IBillSummaryAmountItem
   /** 账单金额汇总图表 */
@@ -36,7 +37,7 @@ const initState: {
   }
   /** 用户弹窗年度账单金额汇总 */
   yearSummary: IBillSummaryAmountItem
-  localChangeCallback: (items: IBillDateGroup[], noMore: boolean) => void
+  localChangeCallback: (items: IBillDateGroupItem[], noMore: boolean) => void
 } = {
   date: dayjs().valueOf(),
   dateType: 'year-month',
@@ -149,7 +150,7 @@ export const useIndexBillStore = defineStore(
      * @param query 查询参数
      */
     const loadBills = (page: number) => {
-      return new Promise<{ items: IBillDateGroup[], noMore: boolean }>((resolve, reject) => {
+      return new Promise<{ items: IBillDateGroupItem[], noMore: boolean }>((resolve, reject) => {
         if (page === 1) {
           state.groups = []
           loadSummary()
@@ -158,36 +159,13 @@ export const useIndexBillStore = defineStore(
             loadCharts()
         }
 
-        pageBill({
+        groupPageBill({
           ...getDateRange(),
           ledgerIds: ledgerPickerStore.selecteds,
           size: pageSize,
           page,
         }).then((res) => {
-          // 组合数据
-          // 新增组交给z-paging处理
-          let items: IBillDateGroup[] = []
-          if (state.groups.length === 0) {
-            items = res.items
-          }
-          else {
-            for (let i = 0; i < res.items.length; i++) {
-              const g = res.items[i]
-              const target = state.groups.find(i => dayjs(i.date).isSame(dayjs(g.date), 'date'))
-              if (target) {
-                // 去重：过滤掉已存在的账单，避免同一日期组内出现重复 billId
-                const existingIds = new Set(target.items.map(item => item.billId))
-                const newItems = g.items.filter(item => !existingIds.has(item.billId))
-                if (newItems.length > 0) {
-                  target.items.push(...newItems)
-                  target.items.sort((a, b) => dayjs(a.date).isBefore(dayjs(b.date)) ? 1 : -1)
-                }
-              }
-              else {
-                items.push(g)
-              }
-            }
-          }
+          const items = mergeSourceGroup(state.groups, res.items)
           resolve({ items, noMore: page * pageSize >= res.total })
         }).catch((err) => {
           reject(err)

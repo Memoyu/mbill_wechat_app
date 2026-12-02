@@ -14,15 +14,13 @@ const props = withDefaults(defineProps<{
   showBg?: boolean
   showCheck?: boolean
   position?: 'lt' | 'lc' | 'rc'
-  rounded?: 'lg' | 'full'
-  customClass?: string
+  maskClass?: string
   checkClass?: string
 }>(), {
   showCheck: true,
   showBg: true,
   position: 'rc',
-  rounded: 'lg',
-  customClass: '',
+  maskClass: '',
   checkClass: '',
 })
 
@@ -30,18 +28,16 @@ const checked = computed(() => props.value)
 
 const rootClass = computed(() => {
   const clazz: Record<string, boolean> = {
-    'relative z-1': true,
-    'rounded-lg': props.rounded === 'lg',
-    'rounded-full': props.rounded === 'full',
+    'relative z-1 rounded-[inherit]': true,
   }
-  return normalizeClass([clazz, props.customClass])
+  return normalizeClass([clazz])
 })
 
 const maskClass = computed(() => {
   const clazz: Record<string, boolean> = {
-    'absolute inset-0 overflow-hidden transition-all duration-200 ring-2 mb-selected-ring': true,
+    'absolute inset-0 rounded-[inherit] overflow-hidden transition-all duration-200 ring-2 mb-selected-ring': true,
   }
-  return normalizeClass([clazz, props.customClass])
+  return normalizeClass([clazz, props.maskClass])
 })
 
 const checkClass = computed(() => {
@@ -64,7 +60,13 @@ const checkClass = computed(() => {
         <text class="i-lucide-check text-xs" />
       </view>
     </view>
-    <view class="overflow-hidden rounded-lg">
+
+    <view
+      class="overflow-hidden rounded-[inherit] transition-all duration-200"
+      hover-class="scale-95 shadow-md"
+      :hover-start-time="0"
+      :hover-stay-time="200"
+    >
       <slot />
     </view>
   </view>

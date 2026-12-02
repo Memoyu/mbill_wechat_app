@@ -3,7 +3,7 @@ import type { IBill, IEditRefundBill, IRefundBill } from '@/api/types/bill'
 import type { ActionItem } from '@/typings'
 import dayjs from 'dayjs'
 import { createRefundBill, deleteRefundBill, getRefundBillList, updateRefundBill } from '@/api/bill'
-import { formatDate, getBillColor } from '@/utils'
+import { formatDate, getTypeColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -172,7 +172,7 @@ function updateRefundList(dto: IRefundBill) {
       <view v-for="item in refundList" :key="item.refundId" class="list-item-box flex flex-col space-y-3" @tap="handleRefundItemTap(item)">
         <view class="flex items-center justify-between font-semibold">
           <text>退款到：{{ item.account.name }}</text>
-          <wd-text :text="item.amount" mode="price" :color="getBillColor(1)" />
+          <wd-text :text="item.amount" mode="price" :color="getTypeColor(1)" />
         </view>
 
         <view class="flex items-center justify-between">
@@ -192,7 +192,7 @@ function updateRefundList(dto: IRefundBill) {
       <wd-form :model="refund">
         <!-- 金额 -->
         <wd-form-item title="退款金额">
-          <wd-input v-model="refund.amount" compact type="number" placeholder="金额" />
+          <wd-input v-model="refund.amount" compact type="digit" placeholder="金额" />
         </wd-form-item>
         <!-- 备注 -->
         <wd-form-item title="退款备注">

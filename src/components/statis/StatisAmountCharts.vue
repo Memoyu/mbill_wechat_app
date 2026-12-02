@@ -20,7 +20,7 @@ const props = defineProps<{
 const isDate = computed(() => props.dateType === 'date')
 
 const chartOpts = ref({
-  color: ['#f87171'],
+  color: [billColors[0]],
   enableScroll: false,
   dataLabel: false,
   legend: {

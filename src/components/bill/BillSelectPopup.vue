@@ -102,21 +102,23 @@ function isSelected(bill: IBillPageItem) {
   <!-- 账单列表 -->
   <center-popup v-model="show" title="关联账单" @confirm="handleConfirm" @after-enter="handleAfterEnter">
     <template #title>
-      <wd-search v-model="search" variant="filled" placeholder="账单关键字" cancel-txt="搜索" @cancel="handleSearch">
+      <wd-search v-model="search" variant="filled" placeholder="账单关键字" cancel-txt="搜索" @cancel="handleSearch" @confirm="handleSearch">
         <template #input-suffix>
-          <wd-icon name="filter" size="20px" @tap="showFilter = true" />
+          <text class="i-lucide-filter text-base" @tap="showFilter = true" />
         </template>
       </wd-search>
     </template>
     <view class="h-[60vh] w-full">
-      <z-paging v-if="showPaging" ref="paging" v-model="bills" :fixed="false" :default-page-size="15" :refresher-enabled="false" @query="handleQuery">
+      <z-paging v-if="showPaging" ref="paging" v-model="bills" :auto="false" :fixed="false" :default-page-size="15" :refresher-enabled="false" @query="handleQuery">
         <view class="p-2 space-y-2">
-          <view v-for="b in bills" :key="b.billId" @tap.stop="handleSelectBill(b)">
-            <checked-mask :value="isSelected(b)">
-              <view class="p-2">
-                <bill-item :bill="b" />
-              </view>
-            </checked-mask>
+          <view v-for="b in bills" :key="b.billId">
+            <view class="rounded-lg" @tap.stop="handleSelectBill(b)">
+              <checked-mask :value="isSelected(b)">
+                <view class="p-2">
+                  <bill-item :bill="b" />
+                </view>
+              </checked-mask>
+            </view>
           </view>
         </view>
       </z-paging>

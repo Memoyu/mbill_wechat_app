@@ -91,6 +91,12 @@ function handleCalendarClick() {
   })
 }
 
+function handleSearch() {
+  uni.navigateTo({
+    url: '/pages/bill/search',
+  })
+}
+
 /**
  * z-paging 查询
  */
@@ -139,6 +145,17 @@ function handleQuery(page: number) {
             <text class="whitespace-nowrap text-xs">设置</text>
           </view>
 
+          <!-- 搜索 -->
+          <view
+            class="sticky-item p-2.5"
+            hover-class="sticky-item-hover"
+            :hover-start-time="0"
+            :hover-stay-time="200"
+            @tap="handleSearch"
+          >
+            <text class="i-lucide-search" />
+          </view>
+
           <!-- 通知 -->
           <wd-badge custom-class="badge" is-dot :hidden="!hasNotice" right="5" top="5">
             <view
@@ -168,19 +185,19 @@ function handleQuery(page: number) {
       </view>
 
       <!-- 账单金额汇总 -->
-      <view class="mb-block-bg mx-3 rounded-lg p-3">
+      <view class="mx-3 rounded-lg mb-block-bg p-3">
         <amount-summary />
       </view>
 
       <!-- 账单金额汇总统计 -->
-      <view v-if="indexBillStore.showChart" class="mb-block-bg mx-3 rounded-lg px-2 py-3">
+      <view v-if="indexBillStore.showChart" class="mx-3 rounded-lg mb-block-bg px-2 py-3">
         <summary-charts @more="chartSettingShow = true" />
       </view>
     </view>
 
     <!-- 账单列表 -->
     <view class="mt-5">
-      <bill-list-view :groups="indexBillStore.groups" />
+      <bill-list-view :groups="indexBillStore.groups" show-summary />
     </view>
 
     <template #loadingMoreNoMore>

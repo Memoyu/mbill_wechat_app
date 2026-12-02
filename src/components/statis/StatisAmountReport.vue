@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { IBillSummaryAmount } from '@/api/types/bill'
 import dayjs from 'dayjs'
-import { getBillColor } from '@/utils'
+import { getTypeColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -28,9 +28,9 @@ const props = defineProps<{
           {{ dateType === 'date' ? dayjs(item.summary.date).format('MM-DD') : (`${dayjs(item.summary.date).month() + 1}月`) }}
         </text>
 
-        <wd-text :text="item.summary.expend" mode="price" :color="getBillColor(0)" />
-        <wd-text :text="item.summary.income" mode="price" :color="getBillColor(1)" />
-        <wd-text :text="item.summary.surplus" mode="price" :color="getBillColor(-1)" />
+        <wd-text :text="item.summary.expend" mode="price" :color="getTypeColor(0)" />
+        <wd-text :text="item.summary.income" mode="price" :color="getTypeColor(1)" />
+        <wd-text :text="item.summary.surplus" mode="price" :color="getTypeColor(-1)" />
       </view>
     </view>
   </view>

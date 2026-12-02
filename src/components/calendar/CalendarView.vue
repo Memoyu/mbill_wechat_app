@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 import { billSecColors } from '@/constants/billIcons'
-import { getBillColor, getMonthEndDay } from '@/utils'
+import { getMonthEndDay, getTypeTextColor } from '@/utils'
 
 export interface CalendarDataItem {
   date: string
@@ -142,10 +142,10 @@ function getHeatmapColor(type: number) {
             </view>
 
             <view class="h-8 flex flex-col items-center justify-center text-xs">
-              <text v-if="item.expend !== 0" :style="{ color: getBillColor(0) }">
+              <text v-if="item.expend !== 0" :class="getTypeTextColor(0) ">
                 {{ getFormatAmount(item.expend) }}
               </text>
-              <text v-if="item.income !== 0" :style="{ color: getBillColor(1) }">
+              <text v-if="item.income !== 0" :class="getTypeTextColor(1)">
                 {{ getFormatAmount(item.income) }}
               </text>
             </view>

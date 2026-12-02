@@ -2,7 +2,7 @@
 import dayjs from 'dayjs'
 import { billColors, dateTypes } from '@/constants/billIcons'
 import { useIndexBillStore, useSettingsStore } from '@/store'
-import { amountFormat, getBillColor } from '@/utils'
+import { amountFormat, getTypeTextColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -122,13 +122,13 @@ watch(() => charts.value, (data) => {
         <view class="flex gap-3 text-sm text-gray-400">
           <view class="flex gap-2">
             <text>支:</text>
-            <text class="font-semibold" :style="{ color: getBillColor(0) }">
+            <text class="font-semibold" :class="getTypeTextColor(0)">
               {{ amountFormat(charts.summary.expend) }}
             </text>
           </view>
           <view class="flex gap-2">
             <text>收:</text>
-            <text class="font-semibold" :style="{ color: getBillColor(1) }">
+            <text class="font-semibold" :class="getTypeTextColor(1)">
               {{ amountFormat(charts.summary.income) }}
             </text>
           </view>

@@ -4,6 +4,7 @@ import {
   getUser,
   updateUser,
 } from '@/api/user'
+import { getEnvPersistName } from '@/utils'
 
 interface State {
   userInfo: IUserInfo
@@ -25,7 +26,7 @@ const initState: State = {
 }
 
 export const useUserStore = defineStore(
-  'user',
+  getEnvPersistName('user'),
   () => {
     // 定义用户信息
     const state = reactive({ ...initState })

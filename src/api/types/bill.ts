@@ -1,4 +1,4 @@
-import type { IPageQuery } from './common'
+import type { IPageQuery, IPageResult } from './common'
 import type { BillTypeEnum } from '@/typings'
 
 export interface ICreateBill {
@@ -58,17 +58,23 @@ export interface IBillQuery extends IPageQuery {
 }
 
 export interface IBillSearchQuery extends IBillQuery {
+  isGroup?: boolean
   keyword?: string
   amountMin?: number
   amountMax?: number
   excludeBillIds?: string[]
 }
 
-export interface IBillPageQuery extends IBillQuery {
-
+export interface IBillSearchGroup extends IPageResult<IBillDateGroupItem> {
+  income: number
+  expend: number
 }
 
-export interface IBillDateGroup {
+export interface IBillPageQuery extends IBillQuery {
+  isGroup?: boolean
+}
+
+export interface IBillDateGroupItem {
   date: string
   income: number
   expend: number

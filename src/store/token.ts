@@ -7,6 +7,7 @@ import {
   wxLogin as fetchWxLogin,
   getWxCode,
 } from '@/api/auth'
+import { getEnvPersistName } from '@/utils'
 import { useUserStore } from './user'
 
 // 登录锁，防止并发重复调用
@@ -21,7 +22,7 @@ const tokenInfoState = {
 }
 
 export const useTokenStore = defineStore(
-  'token',
+  getEnvPersistName('token'),
   () => {
     // 定义用户信息
     const tokenInfo = ref<IAuthLoginRes>({ ...tokenInfoState })
@@ -51,8 +52,8 @@ export const useTokenStore = defineStore(
       // 双token模式
       const accessExpireTime = now + val.accessExpiresIn * 1000
       const refreshExpireTime = now + val.refreshExpiresIn * 1000
-      uni.setStorageSync('accessTokenExpireTime', accessExpireTime)
-      uni.setStorageSync('refreshTokenExpireTime', refreshExpireTime)
+      uni.setStorageSync(getEnvPersistName('accessTokenExpireTime'), accessExpireTime)
+      uni.setStorageSync(getEnvPersistName('refreshTokenExpireTime'), refreshExpireTime)
     }
 
     /**
@@ -64,7 +65,7 @@ export const useTokenStore = defineStore(
       }
 
       const now = nowTime.value
-      const expireTime = uni.getStorageSync('accessTokenExpireTime')
+      const expireTime = uni.getStorageSync(getEnvPersistName('accessTokenExpireTime'))
 
       if (!expireTime)
         return true
@@ -76,7 +77,7 @@ export const useTokenStore = defineStore(
      */
     const isRefreshTokenExpired = computed(() => {
       const now = nowTime.value
-      const refreshExpireTime = uni.getStorageSync('refreshTokenExpireTime')
+      const refreshExpireTime = uni.getStorageSync(getEnvPersistName('refreshTokenExpireTime'))
 
       if (!refreshExpireTime)
         return true
@@ -200,11 +201,11 @@ export const useTokenStore = defineStore(
 
         // 无论成功失败，都需要清除本地token信息
         // 清除存储的过期时间
-        uni.removeStorageSync('accessTokenExpireTime')
-        uni.removeStorageSync('refreshTokenExpireTime')
+        uni.removeStorageSync(getEnvPersistName('accessTokenExpireTime'))
+        uni.removeStorageSync(getEnvPersistName('refreshTokenExpireTime'))
         console.log('退出登录-清除用户信息')
         tokenInfo.value = { ...tokenInfoState }
-        uni.removeStorageSync('token')
+        uni.removeStorageSync(getEnvPersistName('token'))
         const userStore = useUserStore()
         userStore.clearUserInfo()
       }

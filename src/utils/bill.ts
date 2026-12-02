@@ -1,4 +1,5 @@
-import type { IBillSummaryAmountItem } from '@/api/types/bill'
+import type { IBillDateGroupItem, IBillSummaryAmountItem } from '@/api/types/bill'
+import dayjs from 'dayjs'
 import { billColors } from '@/constants/billIcons'
 import { BillTypeEnum, BillWayEnum } from '@/typings'
 
@@ -10,8 +11,20 @@ export function getBillWay(type: BillWayEnum) {
   return type === BillWayEnum.Manual ? '手动记账' : '自动记账'
 }
 
-export function getBillColor(type: number) {
-  return billColors[type] || ''
+export function getTypeColor(type: number) {
+  switch (type) {
+    case 0: return billColors[0]
+    case 1: return billColors[1]
+    default: return billColors[2]
+  }
+}
+
+export function getTypeTextColor(type: number) {
+  switch (type) {
+    case 0: return 'text-expend-color'
+    case 1: return 'text-income-color'
+    default: return 'text-surplus-color'
+  }
 }
 
 export function calcHeat(type: number, summary: IBillSummaryAmountItem, item: IBillSummaryAmountItem) {
@@ -26,4 +39,32 @@ export function calcHeat(type: number, summary: IBillSummaryAmountItem, item: IB
     heat = (item.income - item.expend) / summary.surplus
   }
   return heat === 0 ? 0 : Number.parseFloat((heat + 0.2).toFixed(2))
+}
+
+export function mergeSourceGroup(sources: IBillDateGroupItem[], targets: IBillDateGroupItem[]) {
+  // 组合数据
+  // 新增组交给z-paging处理
+  let items: IBillDateGroupItem[] = []
+  if (sources.length === 0) {
+    items = targets
+  }
+  else {
+    for (let i = 0; i < targets.length; i++) {
+      const target = targets[i]
+      const source = sources.find(i => dayjs(i.date).isSame(dayjs(target.date), 'date'))
+      if (source) {
+        // 去重：过滤掉已存在的账单，避免同一日期组内出现重复 billId
+        const existingIds = new Set(source.items.map(item => item.billId))
+        const newItems = target.items.filter(item => !existingIds.has(item.billId))
+        if (newItems.length > 0) {
+          source.items.push(...newItems)
+          source.items.sort((a, b) => dayjs(a.date).isBefore(dayjs(b.date)) ? 1 : -1)
+        }
+      }
+      else {
+        items.push(target)
+      }
+    }
+  }
+  return items
 }

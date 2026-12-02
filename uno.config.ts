@@ -75,7 +75,8 @@ export default defineConfig({
     // bg-[var(--neon-green)]/90
     ['mb-content-bg', 'bg-[var(--wot-filled-content)]'],
     ['mb-block-bg', 'bg-[var(--wot-filled-oppo)]'],
-    ['mb-active-bg', 'relative z-1 before:content-[\'\'] before:absolute before:inset-0 before:bg-[var(--wot-primary-3)] before:dark:bg-[var(--wot-primary-10)] before:dark:opacity-70 before:rounded-[inherit] before:z-[-1]'],
+    // ['mb-active-bg', 'relative z-1 before:content-[\'\'] before:absolute before:inset-0 before:bg-[var(--wot-primary-3)] before:dark:bg-[var(--wot-primary-10)] before:dark:opacity-70 before:rounded-[inherit] before:z-[-1]'],
+    ['mb-active-bg', 'bg-[var(--wot-primary-2)] dark:bg-[var(--wot-primary-10)]'],
     ['mb-filled-bg', 'bg-[var(--wot-primary-2)] dark:bg-[var(--wot-primary-10)]'],
     ['mb-selected-ring', 'ring-[var(--wot-primary-3)] dark:ring-[var(--wot-primary-10)]'],
     ['mb-backdrop-blur-bg', 'bg-white/30 backdrop-blur-sm dark:bg-black/30 shadow-lg'],
@@ -99,6 +100,9 @@ export default defineConfig({
   ],
   theme: {
     colors: {
+      'expend-color': '#f87171',
+      'income-color': '#4ade80',
+      'surplus-color': '#818cf8',
     },
     fontSize: {
       /** 提供更小号的字体，用法如：text-2xs */

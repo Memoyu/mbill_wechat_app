@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IBillDateGroup } from '@/api/types/bill'
-import { amountFormat, formatDate, getBillColor, weekDate } from '@/utils'
+import type { IBillDateGroupItem } from '@/api/types/bill'
+import { amountFormat, formatDate, getTypeTextColor, weekDate } from '@/utils'
 
 defineOptions({
   options: {
@@ -11,7 +11,8 @@ defineOptions({
 })
 
 const props = defineProps<{
-  groups: IBillDateGroup[]
+  groups: IBillDateGroupItem[]
+  showSummary?: boolean
   fixedDateFormat?: boolean
 }>()
 </script>
@@ -28,17 +29,17 @@ const props = defineProps<{
             {{ weekDate(g.date) }}
           </view>
         </view>
-        <view class="flex items-center gap-3 text-sm">
+        <view v-if="showSummary" class="flex items-center gap-3 text-sm">
           <view class="flex gap-1">
             <text>支</text>
-            <text class="font-semibold" :style="{ color: getBillColor(0) }">
+            <text class="font-semibold" :class="getTypeTextColor(0)">
               {{ amountFormat(g.expend) }}
             </text>
           </view>
 
           <view class="flex gap-1">
             <text>收</text>
-            <text class="font-semibold" :style="{ color: getBillColor(1) }">
+            <text class="font-semibold" :class="getTypeTextColor(1)">
               {{ amountFormat(g.income) }}
             </text>
           </view>
@@ -46,7 +47,7 @@ const props = defineProps<{
       </view>
       <view class="bill-list-view">
         <view v-for="b in g.items" :key="b.billId">
-          <bill-item :bill="b" />
+          <bill-item :bill="b" navigate-to />
         </view>
       </view>
     </view>

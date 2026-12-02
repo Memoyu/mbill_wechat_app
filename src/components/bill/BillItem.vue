@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { IBillPageItem } from '@/api/types/bill'
 import dayjs from 'dayjs'
-import { amountFormat, getBillColor } from '@/utils'
+import { amountFormat, getTypeTextColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -13,13 +13,16 @@ defineOptions({
 
 const props = defineProps<{
   bill: IBillPageItem
+  navigateTo?: boolean
 }>()
 
 function handleBillTap() {
+  if (props.navigateTo) {
   // console.log("账单", props.bill);
-  uni.navigateTo({
-    url: `/pages/bill/detail?id=${props.bill.billId}`,
-  })
+    uni.navigateTo({
+      url: `/pages/bill/detail?id=${props.bill.billId}`,
+    })
+  }
 }
 </script>
 
@@ -35,7 +38,7 @@ function handleBillTap() {
         </view>
       </view>
       <!-- 金额 -->
-      <text class="font-bold" :style="{ color: getBillColor(bill.type) }">{{ amountFormat(bill.amount) }}</text>
+      <text class="font-bold" :class="getTypeTextColor(bill.type)">{{ amountFormat(bill.amount) }}</text>
     </view>
 
     <view class="ml-9 flex flex-col text-xs text-gray-500 space-y-2">

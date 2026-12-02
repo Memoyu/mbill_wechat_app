@@ -17,14 +17,6 @@ page {
   --wot-grid-item-padding: 2px;
 
   font-size: 14px;
-
-  --mbill-expend-color: #f87171;
-  --mbill-income-color: #4ade80;
-  --mbill-surplus-color: #818cf8;
-}
-
-.nav-bar-action-icon-box {
-  @apply: flex items-center justify-center rounded-full mb-active-bg p-2 px-4;
 }
 
 .hide-view-scrollbar::-webkit-scrollbar {

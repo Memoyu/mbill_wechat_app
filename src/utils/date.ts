@@ -59,6 +59,7 @@ export function getWeekLabel(index: number) {
 /**
  * 格式化时间：当天返回“今天”，昨天返回“昨天”，其余返回“年-月-日”
  * @param {string | number | Date} date - 输入的时间
+ * @param {boolean} fixed - 是否固定格式为“年-月-日”
  * @returns {string} 格式化后的时间字符串
  */
 export function formatDate(date: string | number | Date, fixed?: boolean): string {

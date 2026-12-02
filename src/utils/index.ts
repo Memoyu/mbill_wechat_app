@@ -126,6 +126,10 @@ export function getEnvBaseUrl() {
   return import.meta.env.VITE_SERVER_BASEURL
 }
 
+export function getEnvPersistName(name: string) {
+    return `${name}${import.meta.env.VITE_PERSIST_SUFFIX}`
+}
+
 /**
  * 首页路径，通过 page.json 里面的 type 为 home 的页面获取，如果没有，则默认是第一个页面
  * 通常为 /pages/index/index

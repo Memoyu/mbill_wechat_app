@@ -60,7 +60,7 @@ function selectAll(all: boolean) {
   emit('change', selecteds.value)
 }
 
-function handleAccountClick(item: any) {
+function handleItemClick(item: any) {
   // console.log(item, 'item')
   if (isSelected(item)) {
     selecteds.value = selecteds.value.filter(id => id !== item[props.valueKey])
@@ -99,7 +99,7 @@ function hasChilds(item: any) {
                   :value-key="valueKey"
                   :label-key="labelKey"
                   :icon-key="iconKey"
-                  @tap="handleAccountClick(item)"
+                  @tap="handleItemClick(item)"
                 />
                 <view v-if="hasChilds(item)">
                   <wd-icon v-if="expanded" size="16" name="up" />
@@ -123,7 +123,7 @@ function hasChilds(item: any) {
               :value-key="valueKey"
               :label-key="labelKey"
               :icon-key="iconKey"
-              @tap="handleAccountClick(child)"
+              @tap="handleItemClick(child)"
             />
           </view>
         </wd-collapse-item>

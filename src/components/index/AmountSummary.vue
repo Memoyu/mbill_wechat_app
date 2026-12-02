@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useIndexBillStore } from '@/store'
-import { amountFormat, getBillColor } from '@/utils'
+import { amountFormat, getTypeTextColor } from '@/utils'
 
 defineOptions({
   options: {
@@ -23,7 +23,7 @@ const summary = computed(() => indexBillStore.summary)
     <view class="flex flex-col gap-7">
       <view class="flex flex-col">
         <text>结余</text>
-        <view class="text-xl text-[var(--mbill-surplus-color)] font-bold">
+        <view class="text-xl text-surplus-color font-bold">
           {{ amountFormat(summary.surplus) }}
         </view>
       </view>
@@ -32,13 +32,13 @@ const summary = computed(() => indexBillStore.summary)
       <view class="flex gap-4">
         <view class="flex gap-1">
           <text>支</text>
-          <text class="font-bold" :style="{ color: getBillColor(0) }">
+          <text class="font-bold" :class="getTypeTextColor(0)">
             {{ amountFormat(summary.expend) }}
           </text>
         </view>
         <view class="flex gap-1">
           <text>收</text>
-          <text class="font-bold" :style="{ color: getBillColor(1) }">
+          <text class="font-bold" :class="getTypeTextColor(1)">
             {{ amountFormat(summary.income) }}
           </text>
         </view>

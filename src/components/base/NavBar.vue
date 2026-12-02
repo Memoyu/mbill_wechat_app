@@ -12,7 +12,7 @@ function back() {
 </script>
 
 <template>
-  <view class="mb-backdrop-blur-bg sticky top-0 z-9 w-screen pb-3" :style="{ paddingTop: `${Math.max(safeAreaInsets.top, 28)}px` }">
+  <view class="sticky top-0 z-9 w-screen mb-backdrop-blur-bg pb-3" :style="{ paddingTop: `${Math.max(safeAreaInsets.top, 28)}px` }">
     <view class="flex items-center gap-3 px-3 pt-3">
       <!-- 返回按钮 -->
       <view class="mb-active-bg h-8 w-8 flex items-center justify-center rounded-lg" @tap="back">
@@ -30,7 +30,7 @@ function back() {
           <slot name="prefix-action" />
 
           <view v-if="actions && actions.length > 0" class="flex items-center space-x-2">
-            <view v-for="(item, index) in actions" :key="index + item.text" class="nav-bar-action-icon-box" @tap="item.action">
+            <view v-for="(item, index) in actions" :key="index + item.text" class="mb-active-bg flex items-center justify-center rounded-full p-2 px-4" @tap="item.action">
               <wd-icon :name="item.icon" />
               <text class="ml-2">{{ item.text }}</text>
             </view>

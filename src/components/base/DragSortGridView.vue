@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { getRect } from '@wot-ui/ui/common/util'
 import lodash from 'lodash'
 import { omit, toFixed } from '@/utils'
 
@@ -145,18 +146,13 @@ function initShowItem(item: any) {
  */
 function calculateItemSize() {
   setTimeout(() => {
-    uni.createSelectorQuery().in(proxy).select('.dragGridSortBox').boundingClientRect((box: any) => {
-      if (!box)
-        return
-      // console.log(box, 'dragGridSortBox')
-
-      uni.createSelectorQuery().in(proxy).select('.dragGridSlotContent').boundingClientRect((content: any) => {
-        // console.log(content, 'dragGridSlotContent')
+    getRect('.dragGridSortBox', false, proxy).then((boxRect) => {
+      getRect('.dragGridSlotContent', false, proxy).then((slotRect) => {
         // 更新项的宽度和高度
-        if (content) {
-          itemHeight.value = content.height
+        if (slotRect) {
+          itemHeight.value = slotRect.height
         }
-        itemWidth.value = toFixed((box.width - ((props.column - 1) * props.gap)) / props.column)
+        itemWidth.value = toFixed((boxRect.width - ((props.column - 1) * props.gap)) / props.column)
 
         // 更新列表项坐标数据
         showList.value.map((item) => {
@@ -168,8 +164,12 @@ function calculateItemSize() {
 
         // 更新可拖动区域的高度
         areaHeight.value = Math.ceil(showList.value.length / props.column) * (itemHeight.value + props.gap)
-      }).exec()
-    }).exec()
+      }).catch((err) => {
+        console.error(err)
+      })
+    }).catch((err) => {
+      console.error(err)
+    })
   }, 0)
 }
 
@@ -344,7 +344,7 @@ function getListIndex(dragId: string, list = sortList.value) {
         <view v-if="item.drag_id !== ADD_DRAG_ID" class="dragGridSlotContent" @tap.stop="handleItemTap(item)">
           <slot name="content" :grid-item="{ ...item }" />
         </view>
-        <view v-else class="drag-add-item" @tap.stop="handleItemTap(item, 'add')">
+        <view v-else class="drag-add-item dragGridSlotContent" @tap.stop="handleItemTap(item, 'add')">
           <text class="i-lucide-plus" :style="{ fontSize: addIconSize }" />
         </view>
       </movable-view>

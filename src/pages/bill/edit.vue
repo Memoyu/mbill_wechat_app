@@ -2,6 +2,7 @@
 import type { IBillAccount, IBillCategory, IEditBill } from '@/api/types/bill'
 import type { ILedger } from '@/api/types/ledger'
 import type { ITag } from '@/api/types/tag'
+import { getRect } from '@wot-ui/ui/common/util'
 import dayjs from 'dayjs'
 import { getAddressInfo } from '@/api/aggregation'
 import { getBill } from '@/api/bill'
@@ -14,7 +15,7 @@ definePage({
     navigationStyle: 'custom',
   },
 })
-
+const { proxy } = getCurrentInstance() as any
 const toast = useGlobalToast()
 const loading = useGlobalLoading()
 const ledgerStore = useLedgerStore()
@@ -90,13 +91,17 @@ function initBill() {
  */
 function calcFixedHeight() {
   nextTick(() => {
-    uni.createSelectorQuery().select('#TOP_NAVBAR').boundingClientRect((top: any) => {
-      const topHeight = top.height
-      uni.createSelectorQuery().select('#BOTTOM_INPUT').boundingClientRect((bottom: any) => {
-        cpHeight.value = systemInfo.windowHeight - (topHeight + bottom.height)
-        // console.log(topHeight, bottom.height, cpHeight.value, 'cpHeight')
-      }).exec()
-    }).exec()
+    getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
+
+    })
+
+    Promise.all([
+      getRect('#TOP_NAVBAR', false, proxy),
+      getRect('#BOTTOM_INPUT', false, proxy),
+    ]).then(([navRect, inputRect]) => {
+      cpHeight.value = systemInfo.windowHeight - (navRect.height + inputRect.height)
+      // console.log(navRect, inputRect, cpHeight.value, 'cpHeight')
+    })
   })
 }
 
@@ -286,7 +291,7 @@ function handleAddressPrefixIcon() {
       </view>
     </template>
     <template #prefix-action>
-      <view class="mb-active-bg max-w-max rounded-full px-2 py-1">
+      <view class="rounded-full mb-active-bg px-2 py-1">
         <segmented v-model="bill.type" :gap="6" :options="typeOptions" />
       </view>
     </template>
@@ -305,7 +310,7 @@ function handleAddressPrefixIcon() {
     <!-- 标签 -->
     <view v-if="hasTag" class="hide-view-scrollbar overflow-x-auto px-1">
       <view class="min-w-max flex items-center gap-1 whitespace-nowrap">
-        <view v-for="tag in bill.tags" :key="tag.tagId" class="mb-filled-bg z-1 flex-shrink-0 rounded-md px-2 py-1 text-sm" @tap="showTags = true">
+        <view v-for="tag in bill.tags" :key="tag.tagId" class="z-1 flex-shrink-0 rounded-md mb-filled-bg px-2 py-1 text-sm" @tap="showTags = true">
           {{ tag.name }}
         </view>
       </view>
