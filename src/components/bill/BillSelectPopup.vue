@@ -20,6 +20,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits(['confirm'])
 const show = defineModel<boolean>()
 
+const loading = useGlobalLoading()
 const filterBillStore = useFilterBillStore()
 
 const showFilter = ref(false)
@@ -50,6 +51,11 @@ function handleConfirm() {
 
 function handleQuery(page: number, size: number) {
   // console.log('handleQuery', page, size)
+  const showLoading = page === 1
+  if (showLoading) {
+    loading.loading('数据加载...')
+  }
+
   const excludeBillIds = [...props.excludes]
   if (props.bill) {
     excludeBillIds.push(props.bill.billId)
@@ -71,6 +77,10 @@ function handleQuery(page: number, size: number) {
     paging.value.completeByTotal (res.items, res.total)
   }).catch((res) => {
     paging.value.complete(false)
+  }).finally(() => {
+    if (showLoading) {
+      loading.close()
+    }
   })
 }
 
@@ -102,9 +112,18 @@ function isSelected(bill: IBillPageItem) {
   <!-- 账单列表 -->
   <center-popup v-model="show" title="关联账单" @confirm="handleConfirm" @after-enter="handleAfterEnter">
     <template #title>
-      <wd-search v-model="search" variant="filled" placeholder="账单关键字" cancel-txt="搜索" @cancel="handleSearch" @confirm="handleSearch">
-        <template #input-suffix>
-          <text class="i-lucide-filter text-base" @tap="showFilter = true" />
+      <wd-search
+        v-model="search"
+        variant="filled"
+        custom-class="!bg-transparent"
+        placeholder="账单关键字"
+        @search="handleSearch"
+      >
+        <template #suffix>
+          <view class="flex gap-3">
+            <text class="i-lucide-filter text-base" @tap="showFilter = true" />
+            <wd-text type="primary" text="搜索" @tap="handleSearch" />
+          </view>
         </template>
       </wd-search>
     </template>

@@ -35,7 +35,11 @@ function handleSearch() {
 
 function handleQuery(page: number, size: number) {
   // console.log('handleQuery', page, size)
-  loading.loading('数据加载...')
+  const showLoading = page === 1
+  if (showLoading) {
+    loading.loading('数据加载...')
+  }
+
   groupSearchBill({
     keyword: search.value,
     beginDate: filter.value.beginDate,
@@ -56,7 +60,9 @@ function handleQuery(page: number, size: number) {
   }).catch((res) => {
     paging.value.complete(false)
   }).finally(() => {
-    loading.close()
+    if (showLoading) {
+      loading.close()
+    }
   })
 }
 </script>
@@ -70,9 +76,18 @@ function handleQuery(page: number, size: number) {
       <nav-bar id="TOP_NAVBAR" title="账单搜索">
         <template #suffix-action>
           <view class="mt-3 w-full">
-            <wd-search v-model="search" custom-class="!p-0 !bg-transparent" variant="filled" placeholder="账单关键字" cancel-txt="搜索" @cancel="handleSearch" @confirm="handleSearch">
-              <template #input-suffix>
-                <text class="i-lucide-filter text-base" @tap="showFilter = true" />
+            <wd-search
+              v-model="search"
+              custom-class="!p-0 !bg-transparent"
+              variant="light"
+              placeholder="账单关键字"
+              @search="handleSearch"
+            >
+              <template #suffix>
+                <view class="flex gap-3">
+                  <text class="i-lucide-filter text-base" @tap="showFilter = true" />
+                  <wd-text type="primary" text="搜索" @tap="handleSearch" />
+                </view>
               </template>
             </wd-search>
 
