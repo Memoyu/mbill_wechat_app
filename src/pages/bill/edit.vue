@@ -65,8 +65,11 @@ onLoad((options: any) => {
 
 onMounted(() => {
   calcFixedHeight()
-  initAddress()
-  initAccount()
+  // 创建订单才需要初始化
+  if (isCreate.value) {
+    initAccount()
+    initAddress()
+  }
 })
 
 function initBill() {
