@@ -34,7 +34,7 @@ function handleBillTap() {
         <bill-icon :icon="bill.category.icon" :text="bill.category.name" size="36" />
         <view class="ml-2 flex flex-col gap-0.5">
           <text class="font-semibold">{{ bill.ledger.name }}</text>
-          <text class="text-gray-500">{{ bill.category.name }}</text>
+          <text class="text-gray-500">{{ bill.category.fullName }}</text>
         </view>
       </view>
       <!-- 金额 -->
@@ -44,13 +44,13 @@ function handleBillTap() {
     <view class="ml-9 flex flex-col text-xs text-gray-500 space-y-2">
       <!-- 账户 -->
       <view class="flex items-center justify-between">
-        <text>{{ bill.account.name }}</text>
+        <text>{{ bill.account.fullName }}</text>
         <text>{{ dayjs(bill.date).format('HH:mm') }}</text>
       </view>
 
       <!-- 退款 -->
       <view v-if="bill.refundAmount > 0" class="flex items-center justify-between">
-        <view class="rounded-md bg-yellow-500/50 px-1 py-0.5">
+        <view class="bg-refund-color/50 rounded-md px-1 py-0.5">
           <text>退款 {{ bill.refundAmount }}</text>
         </view>
         <wd-text :text="bill.amount + bill.refundAmount" mode="price" decoration="line-through" />

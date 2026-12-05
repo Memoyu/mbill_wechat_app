@@ -129,7 +129,7 @@ function handleSummaryRefresh() {
           <view class="flex justify-between">
             <view class="flex flex-col">
               <text>结余</text>
-              <text class="text-xl font-semibold" :class="getTypeTextColor(-1)">
+              <text class="text-xl font-semibold" :class="getTypeTextColor(2)">
                 {{ amountFormat(summary.surplus) }}
               </text>
             </view>

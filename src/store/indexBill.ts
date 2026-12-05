@@ -427,6 +427,19 @@ export const useIndexBillStore = defineStore(
       deleteLocalBill(local)
     }
 
+    const updateRefund = (billId: string, diff: number) => {
+      state.groups.forEach((group) => {
+        group.items.forEach((bill) => {
+          if (bill.billId === billId) {
+            // 退款金额减少
+            bill.refundAmount -= diff
+            // 账单金额增加
+            bill.amount += diff
+          }
+        })
+      })
+    }
+
     return {
       ...toRefs(state),
       showChart,
@@ -438,6 +451,7 @@ export const useIndexBillStore = defineStore(
       createBill,
       updateBill,
       deleteBill,
+      updateRefund,
     }
   },
 )

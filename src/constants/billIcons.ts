@@ -4,8 +4,9 @@
  * 1: 收入
  * 2: 结余
  */
-export const billColors = ['#F87171', '#4ADE80', '#818CF8']
-export const billSecColors = ['#FDDBDB', '#D1F7DE', '#DFE2FD']
+export const billColors = ['#F87171', '#4ADE80', '#818CF8', '#F57F00']
+// https://readdy.ai/zh/tools/color-palette-generator-from-hex 生成配色
+export const billSecColors = ['#F3ACAC', '#95E2B1', '#B5BAF4', '#F0AF69']
 
 export const billTypes = [
   { label: '支出', value: 0 },

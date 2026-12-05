@@ -93,7 +93,7 @@ onMounted(() => {
   categoryStore.loadCategories()
   nextTick(() => {
     getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
-      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+      scrollHeight.value = systemInfo.windowHeight - ((navRect.height ?? 0) + 16) // 16为外层view的padding
     })
   })
   initCategoryComponent()

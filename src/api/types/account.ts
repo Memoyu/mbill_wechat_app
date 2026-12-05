@@ -6,6 +6,7 @@ export interface IGroupAccount {
 export interface IAccount {
   accountId: string
   name: string
+  fullName: string
   icon: string
   parentId?: string
   childs?: IAccount[ ]

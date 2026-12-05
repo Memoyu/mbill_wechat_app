@@ -29,7 +29,7 @@ const props = defineProps<{
 
     <view class="flex flex-col text-center">
       <text>月结余</text>
-      <wd-text :text="data.surplus" mode="price" :color="getTypeColor(-1)" bold />
+      <wd-text :text="data.surplus" mode="price" :color="getTypeColor(2)" bold />
     </view>
   </view>
 
@@ -46,7 +46,7 @@ const props = defineProps<{
 
     <view class="flex flex-col text-center">
       <text>日均结余</text>
-      <wd-text :text="data.surplusAvg" mode="price" :color="getTypeColor(-1)" bold />
+      <wd-text :text="data.surplusAvg" mode="price" :color="getTypeColor(2)" bold />
     </view>
   </view>
 

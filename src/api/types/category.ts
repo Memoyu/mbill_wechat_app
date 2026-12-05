@@ -13,6 +13,7 @@ export interface IGroupCategoryItem {
 export interface ICategory {
   categoryId: string
   name: string
+  fullName: string
   icon: string
   type: BillTypeEnum
   parentId?: string

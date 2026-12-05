@@ -23,8 +23,8 @@ const bill = ref<IBill>({
   billId: '',
   type: 0,
   ledger: { ledgerId: '', name: '' },
-  category: { categoryId: '', name: '', icon: '' },
-  account: { accountId: '', name: '', icon: '' },
+  category: { categoryId: '', name: '', fullName: '', icon: '' },
+  account: { accountId: '', name: '', fullName: '', icon: '' },
   amount: 0,
   refundAmount: 0,
   date: dayjs().format(),
@@ -112,8 +112,6 @@ function handleChangeRefund(diff: number) {
   bill.value.refundAmount -= diff
   // 账单金额增加
   bill.value.amount += diff
-
-  // TODO 通知列表金额变动
 }
 
 function handleBillSelectConfirm(selecteds: string[]) {
@@ -156,7 +154,7 @@ function handleRelatedBillTap(bill: IBill) {
 
         <!-- 退款 -->
         <view v-if="bill.refundAmount > 0" class="flex items-center space-x-2">
-          <view class="rounded-md bg-yellow-500/50 px-1 py-0.5">
+          <view class="bg-refund-color/50 rounded-md px-1 py-0.5">
             <text>退款 {{ bill.refundAmount }}</text>
           </view>
           <wd-text :text="bill.amount + bill.refundAmount" mode="price" decoration="line-through" />
@@ -164,7 +162,7 @@ function handleRelatedBillTap(bill: IBill) {
 
         <!-- 分类 -->
         <view class="text-23px font-semibold">
-          {{ bill.category.name }}
+          {{ bill.category.fullName }}
         </view>
       </view>
 
@@ -183,7 +181,7 @@ function handleRelatedBillTap(bill: IBill) {
           <text class="bill-bottom-box-item-title">账户</text>
           <view class="z-1 flex items-center gap-2 font-bold">
             <bill-icon :icon="bill.account.icon" :text="bill.account.name" size="22" />
-            <text>{{ bill.account.name }}</text>
+            <text>{{ bill.account.fullName }}</text>
           </view>
         </view>
 
@@ -270,7 +268,7 @@ function handleRelatedBillTap(bill: IBill) {
                 <view class="flex items-center items-center gap-3">
                   <bill-icon :icon="item.category.icon" :text="item.category.name" size="22" />
                   <view class="font-semibold">
-                    {{ item.category.name }}
+                    {{ item.category.fullName }}
                   </view>
                 </view>
                 <wd-text :text="item.amount" mode="price" :color="getTypeColor(item.type)" bold />
@@ -279,7 +277,7 @@ function handleRelatedBillTap(bill: IBill) {
                 <text class="font-bold">{{ dayjs(item.date).format('YYYY年MM月DD日 HH:mm') }}</text>
                 <view class="flex items-center gap-2 font-bold">
                   <bill-icon :icon="item.account.icon" :text="item.account.name" size="22" />
-                  <text>{{ item.account.name }}</text>
+                  <text>{{ item.account.fullName }}</text>
                 </view>
               </view>
               <view v-if="item.tags && item.tags.length > 0" class="bill-related-box-item">

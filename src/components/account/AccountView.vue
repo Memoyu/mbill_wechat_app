@@ -33,12 +33,12 @@ function handleAccountItemTap(item: any) {
   // console.log('账户选中', item)
   const { select, parent } = item
 
-  let name = select.name
+  let fullName = select.name
   if (parent) {
-    name = `${parent.name}-${name}`
+    fullName = `${parent.name}-${fullName}`
   }
 
-  emit('change', { ...select, name })
+  emit('change', { ...select, fullName })
 }
 
 function handleManage() {

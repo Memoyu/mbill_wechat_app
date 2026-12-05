@@ -100,9 +100,10 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      'expend-color': '#f87171',
-      'income-color': '#4ade80',
-      'surplus-color': '#818cf8',
+      'expend-color': '#F87171',
+      'income-color': '#4ADE80',
+      'surplus-color': '#818CF8',
+      'refund-color': '#F57F00',
     },
     fontSize: {
       /** 提供更小号的字体，用法如：text-2xs */

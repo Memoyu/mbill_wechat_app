@@ -121,13 +121,13 @@ function handleLedgerConfirm(ledgers: ILedger[]) {
 function handleCategoryConfirm(categories: ICategory[]) {
   // console.log(categories)
   showCategory.value = false
-  filter.value.categoryNames = categories.map(ca => ca.name).join(', ')
+  filter.value.categoryNames = categories.map(ca => ca.fullName).join(', ')
 }
 
 function handleAccountConfirm(accounts: IAccount[]) {
   // console.log(accounts)
   showAccount.value = false
-  filter.value.accountNames = accounts.map(ac => ac.name).join(', ')
+  filter.value.accountNames = accounts.map(ac => ac.fullName).join(', ')
 }
 function handleTagConfirm(tags: ITag[]) {
   // console.log(tags)

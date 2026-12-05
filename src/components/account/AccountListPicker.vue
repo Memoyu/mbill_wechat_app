@@ -50,7 +50,7 @@ function handleConfirm() {
     }
     a.childs?.forEach((ac) => {
       if (isSelected(ac)) {
-        selectAccounts.push({ ...ac, name: `${a.name}-${ac.name}` })
+        selectAccounts.push({ ...ac, fullName: `${a.name}-${ac.name}` })
       }
     })
   })

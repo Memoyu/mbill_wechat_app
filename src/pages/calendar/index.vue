@@ -200,7 +200,7 @@ function handleListQuery(page: number, size: number) {
         </view>
         <view class="flex gap-1">
           <text>余</text>
-          <text :class="getTypeTextColor(-1)">
+          <text :class="getTypeTextColor(2)">
             {{ amountFormat(monthSummary.summary.surplus) }}
           </text>
         </view>

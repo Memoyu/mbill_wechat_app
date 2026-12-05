@@ -35,8 +35,8 @@ const isCreate = ref(true)
 const bill = ref<IEditBill>({
   type: 0,
   ledger: { ledgerId: '', name: '账单选择' },
-  category: { categoryId: '', name: '', icon: '' },
-  account: { accountId: '', name: '账户选择', icon: '' },
+  category: { categoryId: '', name: '', fullName: '', icon: '' },
+  account: { accountId: '', name: '账户选择', fullName: '账户选择', icon: '' },
   amount: 0,
   date: dayjs().format('YYYY-MM-DD HH:mm:00'),
   remark: '',
@@ -134,7 +134,7 @@ function initAccount() {
     const acp = accountStore.list.find(item => item.accountId === dac.parentId)
     // console.log(acp)
     if (acp) {
-      dac.name = `${acp.name}-${dac.name}`
+      dac.fullName = `${acp.name}-${dac.name}`
     }
   }
 
@@ -354,7 +354,7 @@ function handleAddressPrefixIcon() {
         <view class="bill-attr-box-item" @tap="showAccounts = true">
           <!-- 账户 -->
           <bill-icon size="20" :icon="bill.account.icon" :text="bill.account.name" />
-          <text class="ml-1">{{ bill.account.name }}</text>
+          <text class="ml-1">{{ bill.account.fullName }}</text>
         </view>
 
         <view class="bill-attr-box-item" @tap="showTags = true">

@@ -109,12 +109,14 @@ export interface IBillLedger {
 export interface IBillCategory {
   categoryId: string
   name: string
+  fullName: string
   icon: string
 }
 
 export interface IBillAccount {
   accountId: string
   name: string
+  fullName: string
   icon: string
 }
 

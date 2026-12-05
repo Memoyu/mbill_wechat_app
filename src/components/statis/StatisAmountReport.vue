@@ -30,7 +30,7 @@ const props = defineProps<{
 
         <wd-text :text="item.summary.expend" mode="price" :color="getTypeColor(0)" />
         <wd-text :text="item.summary.income" mode="price" :color="getTypeColor(1)" />
-        <wd-text :text="item.summary.surplus" mode="price" :color="getTypeColor(-1)" />
+        <wd-text :text="item.summary.surplus" mode="price" :color="getTypeColor(2)" />
       </view>
     </view>
   </view>

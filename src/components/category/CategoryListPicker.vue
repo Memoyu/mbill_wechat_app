@@ -68,7 +68,7 @@ function handleConfirm() {
     }
     c.childs?.forEach((cc) => {
       if (isSelected(cc)) {
-        selectCategories.push({ ...cc, name: `${c.name}-${cc.name}` })
+        selectCategories.push({ ...cc, fullName: `${c.name}-${cc.name}` })
       }
     })
   })
@@ -80,7 +80,7 @@ function handleConfirm() {
     }
     c.childs?.forEach((cc) => {
       if (isSelected(cc)) {
-        selectCategories.push({ ...cc, name: `${c.name}-${cc.name}` })
+        selectCategories.push({ ...cc, fullName: `${c.name}-${cc.name}` })
       }
     })
   })

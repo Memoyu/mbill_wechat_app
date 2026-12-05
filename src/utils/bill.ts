@@ -15,7 +15,8 @@ export function getTypeColor(type: number) {
   switch (type) {
     case 0: return billColors[0]
     case 1: return billColors[1]
-    default: return billColors[2]
+    case 2: return billColors[2]
+    case 3: return billColors[3]
   }
 }
 
@@ -23,7 +24,8 @@ export function getTypeTextColor(type: number) {
   switch (type) {
     case 0: return 'text-expend-color'
     case 1: return 'text-income-color'
-    default: return 'text-surplus-color'
+    case 2: return 'text-surplus-color'
+    case 3: return 'text-refund-color'
   }
 }
 
