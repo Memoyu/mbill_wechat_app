@@ -18,17 +18,17 @@ const props = defineProps<{
 <template>
   <view class="grid grid-cols-3 gap-4">
     <view class="flex flex-col text-center">
-      <text>月支出</text>
+      <text>总支出</text>
       <wd-text :text="data.expend" mode="price" :color="getTypeColor(0)" bold />
     </view>
 
     <view class="flex flex-col text-center">
-      <text>月收入</text>
+      <text>总收入</text>
       <wd-text :text="data.income" mode="price" :color="getTypeColor(1)" bold />
     </view>
 
     <view class="flex flex-col text-center">
-      <text>月结余</text>
+      <text>结余</text>
       <wd-text :text="data.surplus" mode="price" :color="getTypeColor(2)" bold />
     </view>
   </view>

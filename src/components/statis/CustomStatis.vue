@@ -172,6 +172,8 @@ function handleQuery() {
           <statis-tag-charts :data="tag" />
         </view>
       </view>
+
+      <wd-gap height="20" />
     </z-paging>
   </view>
 
