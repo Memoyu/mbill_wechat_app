@@ -12,8 +12,8 @@ const {
 } = useTheme()
 
 function getRbga(pre: boolean = true) {
-  const pc = isDark.value ? 'var(--wot-primary-10)' : 'var(--wot-primary-1)'
-  const sc = isDark.value ? 'var(--wot-primary-1)' : 'var(--wot-primary-5)'
+  const pc = isDark.value ? 'var(--wot-primary-10)' : 'var(--wot-primary-2)'
+  const sc = isDark.value ? 'var(--wot-primary-7)' : 'var(--wot-primary-5)'
   return pre ? pc : sc
 }
 </script>
@@ -24,7 +24,7 @@ function getRbga(pre: boolean = true) {
       <view
         v-for="i in 3"
         :key="`${i}-bg1`"
-        class="absolute rounded-full opacity-8"
+        class="absolute rounded-full opacity-15"
         :style="{
           width: `${350 + i * 100}px`,
           height: `${350 + i * 100}px`,

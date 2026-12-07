@@ -46,7 +46,7 @@ const hasChild = computed(() => props.item.childs && props.item.childs.length > 
     border-radius: 50%;
     z-index: 2;
     border: 2px solid white;
-    @apply: dark:bg-[var(--wot-primary-9)] bg-[var(--wot-primary-6)];
+    @apply: dark:bg-[var(--wot-primary-9)] bg-[var(--wot-primary-5)];
   }
 }
 </style>

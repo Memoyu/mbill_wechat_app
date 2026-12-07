@@ -215,8 +215,11 @@ function updateActive(id: string) {
  * @param rowIdx 行索引
  * @returns 子项内容高度
  */
-function calcChildContentHeight(childs: any[]) {
+function calcChildContentHeight(rowIdx: number) {
   // console.log(rowIdx, rowIndex.value, childs.value, 'getChildContentHeight')
+  if (!isCurrentRow(rowIdx))
+    return 0
+  const childs = rowChilds.value
   if (!childs || childs.length < 1)
     return 0
 
@@ -225,6 +228,10 @@ function calcChildContentHeight(childs: any[]) {
   ih = ih + ((row - 1) * 8) // 加上行间隔
   // console.log(row, ih, 'row')
   return ih
+}
+
+function isCurrentRow(rowIdx: number) {
+  return rowIdx === rowIndex.value
 }
 </script>
 
@@ -270,11 +277,14 @@ function calcChildContentHeight(childs: any[]) {
             </view>
           </view>
 
-          <view class="transition-all duration-300 ease-in-out">
-            <view v-if="rowIdx === rowIndex" class="relative">
-              <!-- 向上三角指示器，标识子类所属父类 -->
-              <view class="child-arrow" :style="{ left: `${(parentColIndex + 0.5) / props.column * 100}%` }" />
-              <view class="rounded-lg bg-[var(--wot-filled-strong)] p-2" :style="{ ...itemsBoxStyle, height: `${calcChildContentHeight(rowChilds)}px` }">
+          <view class="relative">
+            <!-- 向上三角指示器，标识子类所属父类 -->
+            <view v-if="isCurrentRow(rowIdx)" class="child-arrow" :style="{ left: `${(parentColIndex + 0.5) / props.column * 100}%` }" />
+            <view
+              :style="{ height: `${calcChildContentHeight(rowIdx)}px` }"
+              class="overflow-hidden rounded-lg mb-block-bg transition-all duration-300 ease-in-out"
+            >
+              <view class="p-2" :style="{ ...itemsBoxStyle }">
                 <view v-for="child in rowChilds" :id="`ITEM-${child[props.idKey]}`" :key="`child-${child[props.idKey]}`" @tap="handleItemTap(child)">
                   <grid-picker-view-item
                     :height="itmeHeight"
@@ -298,9 +308,14 @@ function calcChildContentHeight(childs: any[]) {
   transform: translateX(calc(-50% - 2px));
   width: 0;
   height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 8px solid var(--wot-filled-strong);
+  border-style: solid;
+  border-width: 0 8px 8px 8px;
   transition: left 0.3s ease;
+
+  @apply border-x-transparent  border-t-transparent border-b-mb-block-color;
+}
+
+.dark .child-arrow {
+  @apply !border-b-mb-block-color-dark;
 }
 </style>

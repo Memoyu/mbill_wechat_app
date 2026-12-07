@@ -318,7 +318,7 @@ function handleAddressPrefixIcon() {
       </view>
     </template>
     <template #prefix-action>
-      <view class="rounded-full mb-active-bg px-2 py-1">
+      <view class="rounded-full mb-filled-op-bg px-2 py-1">
         <segmented v-model="bill.type" :gap="6" :options="typeOptions" />
       </view>
     </template>
@@ -337,7 +337,7 @@ function handleAddressPrefixIcon() {
     <!-- 标签 -->
     <view v-if="hasTag" class="hide-view-scrollbar overflow-x-auto px-1">
       <view class="min-w-max flex items-center gap-1 whitespace-nowrap">
-        <view v-for="tag in bill.tags" :key="tag.tagId" class="z-1 flex-shrink-0 rounded-md mb-filled-bg px-2 py-1 text-sm" @tap="showTags = true">
+        <view v-for="tag in bill.tags" :key="tag.tagId" class="z-1 flex-shrink-0 rounded-md mb-filled-op-bg px-2 py-1 text-sm" @tap="showTags = true">
           {{ tag.name }}
         </view>
       </view>
@@ -392,7 +392,7 @@ function handleAddressPrefixIcon() {
 .bill-attr-box {
   @apply: flex items-center gap-2 whitespace-nowrap;
   &-item {
-    @apply: flex items-center justify-center py-1.5 px-2.5 mb-filled-bg rounded-full gap-0.5 z-1;
+    @apply: flex items-center justify-center py-1.5 px-2.5 mb-filled-op-bg rounded-full gap-0.5 z-1;
   }
 }
 

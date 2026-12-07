@@ -235,7 +235,7 @@ function handleQuery(page: number) {
 
 <style lang="scss" scoped>
 .sticky-item {
-  @apply: w-fit flex items-center gap-1.5 mb-active-bg rounded-full transition-all text-sm;
+  @apply: w-fit flex items-center gap-1.5 mb-filled-op-bg rounded-full transition-all text-sm;
 }
 .sticky-item-hover {
   @apply: !scale-97 transform-origin-center;

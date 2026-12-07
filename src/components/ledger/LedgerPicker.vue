@@ -172,7 +172,7 @@ function isSelected(ledger: ILedger) {
 
 <style lang="scss" scoped>
 .title-icon-box {
-  @apply: flex items-center justify-center rounded-full mb-active-bg p-2.5;
+  @apply: flex items-center justify-center rounded-full mb-filled-op-bg p-2.5;
 }
 .title-icon {
   @apply: text-20px text-gray-700;

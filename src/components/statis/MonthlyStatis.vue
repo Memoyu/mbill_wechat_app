@@ -154,7 +154,7 @@ function handleQuery() {
           <!-- 月份选择器 -->
           <segmented v-model="active" :gap="8" :options="options" @scrolltolower="handleScrollToLower">
             <template #content="{ option }">
-              <view class="flex flex-col justify-center rounded-xl mb-filled-bg px-3 py-4">
+              <view class="flex flex-col justify-center rounded-xl mb-filled-op-bg px-3 py-4">
                 <view class="flex items-end">
                   <text class="text-base font-semibold">
                     {{ option.value.substring(5) }}

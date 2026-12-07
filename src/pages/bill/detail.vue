@@ -154,7 +154,7 @@ function handleRelatedBillTap(bill: IBill) {
 
         <!-- 退款 -->
         <view v-if="bill.refundAmount > 0" class="flex items-center space-x-2">
-          <view class="bg-refund-color/50 rounded-md px-1 py-0.5">
+          <view class="rounded-md bg-refund-color/50 px-1 py-0.5">
             <text>退款 {{ bill.refundAmount }}</text>
           </view>
           <wd-text :text="bill.amount + bill.refundAmount" mode="price" decoration="line-through" />
@@ -216,7 +216,7 @@ function handleRelatedBillTap(bill: IBill) {
           <text class="bill-bottom-box-item-title">标签</text>
           <view class="relative overflow-hidden">
             <view class="hide-view-scrollbar flex overflow-x-auto space-x-2">
-              <view v-for="tag in bill.tags" :key="tag.tagId" class="flex-shrink-0 rounded-md mb-filled-bg px-2 py-1 text-xs">
+              <view v-for="tag in bill.tags" :key="tag.tagId" class="mb-filled-op-bg flex-shrink-0 rounded-md px-2 py-1 text-xs">
                 {{ tag.name }}
               </view>
             </view>
@@ -282,7 +282,7 @@ function handleRelatedBillTap(bill: IBill) {
               </view>
               <view v-if="item.tags && item.tags.length > 0" class="bill-related-box-item">
                 <view class="hide-view-scrollbar flex overflow-x-auto space-x-2">
-                  <view v-for="tag in item.tags" :key="tag.tagId" class="z-1 flex-shrink-0 rounded-md mb-active-bg px-2 py-1 text-xs">
+                  <view v-for="tag in item.tags" :key="tag.tagId" class="mb-filled-op-bg z-1 flex-shrink-0 rounded-md px-2 py-1 text-xs">
                     {{ tag.name }}
                   </view>
                 </view>
@@ -337,7 +337,7 @@ function handleRelatedBillTap(bill: IBill) {
 
 .dark .bill-detail-box {
   &::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='12' viewBox='0 0 23 12'%3E%3Ccircle cx='12' cy='0' r='12' fill='%23000000'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='12' viewBox='0 0 23 12'%3E%3Ccircle cx='12' cy='0' r='12' fill='%23191919'/%3E%3C/svg%3E");
   }
 }
 

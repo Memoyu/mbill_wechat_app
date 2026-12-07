@@ -68,7 +68,7 @@ onMounted(() => {
   tagStore.loadTags()
   nextTick(() => {
     getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
-      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+      scrollHeight.value = systemInfo.windowHeight - ((navRect.height ?? 0) + 16) // 16为外层view的padding
     })
   })
 })
@@ -255,7 +255,7 @@ function handleDelete() {
               @tap="data => handleChildItemTap(listItem, data)"
             >
               <template #content="{ gridItem }">
-                <view class="flex items-center justify-center mb-active-bg px-1.5 py-2">
+                <view class="flex items-center justify-center mb-filled-op-bg px-1.5 py-2">
                   <view class="tag-item-title line-clamp-1 text-nowrap">
                     {{ gridItem.name }}
                   </view>

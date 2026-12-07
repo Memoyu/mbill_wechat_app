@@ -26,16 +26,3 @@ page {
   color: transparent;
   background: transparent;
 }
-
-// .mb-content-bg {
-//   @apply relative;
-//   &::before {
-//     content: '';
-//     position: absolute;
-//     inset: 0;
-//     background: var(--wot-primary-1);
-//     border-radius: inherit;
-//     z-index: -1;
-//     @apply opacity-50 dark:opacity-10;
-//   }
-// }

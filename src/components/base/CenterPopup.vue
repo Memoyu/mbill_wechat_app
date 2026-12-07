@@ -56,48 +56,46 @@ function handleConfirm() {
     lazy-render
     position="center"
     transition="fade-up"
-    custom-class="relative rounded-3xl w-90vw"
+    custom-class="relative rounded-3xl w-90vw !mb-block-bg"
     :custom-style="popupStyle"
     @close="show = false"
     @after-enter="emit('after-enter')"
   >
-    <view class="h-full bg-[var(--wot-filled-oppo)]">
-      <view class="sticky left-0 right-0 top-0 z-10 py-3">
-        <!-- 标题 -->
-        <view v-if="title && title.length > 0" class="text-center">
-          <text class="line-clamp-1 text-base font-semibold">{{ title }}</text>
+    <view class="sticky left-0 right-0 top-0 z-10 bg-inherit py-3">
+      <!-- 标题 -->
+      <view v-if="title && title.length > 0" class="text-center">
+        <text class="line-clamp-1 text-base font-semibold">{{ title }}</text>
+      </view>
+      <!-- 标题插槽 -->
+      <slot name="title" />
+    </view>
+
+    <!-- 内容插槽 -->
+    <view>
+      <slot />
+    </view>
+
+    <!-- 按钮组 -->
+    <view class="sticky bottom-0 left-0 right-0 z-10">
+      <view v-if="showBtn" class="mt-3 flex">
+        <view
+          v-if="showCancel"
+          class="flex-1 py-4 text-center text-base transition-colors"
+          :hover-start-time="0"
+          :hover-stay-time="200"
+          @tap="handleCancel()"
+        >
+          {{ cancelText }}
         </view>
-        <!-- 标题插槽 -->
-        <slot name="title" />
-      </view>
-
-      <!-- 内容插槽 -->
-      <view>
-        <slot />
-      </view>
-
-      <!-- 按钮组 -->
-      <view class="sticky bottom-0 left-0 right-0 z-10">
-        <view v-if="showBtn" class="mt-3 flex">
-          <view
-            v-if="showCancel"
-            class="flex-1 py-4 text-center text-base transition-colors"
-            :hover-start-time="0"
-            :hover-stay-time="200"
-            @tap="handleCancel()"
-          >
-            {{ cancelText }}
-          </view>
-          <view v-if="showCancel" class="w-[1px] bg-gray-100 dark:bg-gray-100/20" />
-          <view
-            class="dark:text-[var(--wot-primary-9)])] flex-1 border-t py-4 text-center text-base text-[var(--wot-primary-5)] font-medium transition-colors"
-            :class="danger && '!text-[var(--wot-danger-main)]'"
-            :hover-start-time="0"
-            :hover-stay-time="200"
-            @tap="handleConfirm()"
-          >
-            {{ confirmText }}
-          </view>
+        <view v-if="showCancel" class="w-[1px] bg-gray-100 dark:bg-gray-100/20" />
+        <view
+          class="dark:text-[var(--wot-primary-9)])] flex-1 border-t py-4 text-center text-base text-[var(--wot-primary-5)] font-medium transition-colors"
+          :class="danger && '!text-[var(--wot-danger-main)]'"
+          :hover-start-time="0"
+          :hover-stay-time="200"
+          @tap="handleConfirm()"
+        >
+          {{ confirmText }}
         </view>
       </view>
     </view>

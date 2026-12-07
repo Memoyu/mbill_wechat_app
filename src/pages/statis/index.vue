@@ -84,7 +84,7 @@ function handleMoreConfirm() {
       </view>
     </template>
     <template #prefix-action>
-      <view class="mb-active-bg rounded-full px-2 py-1">
+      <view class="mb-filled-op-bg rounded-full px-2 py-1">
         <segmented v-model="active" :gap="6" :options="options" />
       </view>
     </template>

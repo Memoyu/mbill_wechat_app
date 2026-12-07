@@ -67,7 +67,7 @@ function handleNavigateTo(path: string) {
 
 <style lang="scss" scoped>
 .index-navbar-action {
-  @apply: flex items-center gap-2 rounded-full mb-active-bg px-3 py-2 transition-colors;
+  @apply: flex items-center gap-2 rounded-full mb-filled-op-bg px-3 py-2 transition-colors;
 }
 
 .index-navbar-add-action {

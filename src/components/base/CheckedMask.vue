@@ -57,7 +57,7 @@ const checkClass = computed(() => {
     <view v-if="checked" :class="maskClass" class="checked-mask">
       <!-- 选中状态的 check 图标 -->
       <view v-if="showCheck" :class="[position === 'lt' ? 'pb-0.2 pr-0.2' : '', checkClass]">
-        <text class="i-lucide-check text-xs" />
+        <text class="i-lucide-check text-xs text-white" />
       </view>
     </view>
 
@@ -79,7 +79,7 @@ const checkClass = computed(() => {
     position: absolute;
     border-radius: inherit;
     z-index: -1;
-    @apply: inset-0 dark:bg-[var(--wot-primary-9)] bg-[var(--wot-primary-2)];
+    @apply: inset-0 mb-filled-op-bg;
   }
 }
 </style>

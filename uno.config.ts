@@ -72,12 +72,11 @@ export default defineConfig({
     transformerVariantGroup(),
   ],
   shortcuts: [
-    // bg-[var(--neon-green)]/90
     ['mb-content-bg', 'bg-[var(--wot-filled-content)]'],
-    ['mb-block-bg', 'bg-[var(--wot-filled-oppo)]'],
-    // ['mb-active-bg', 'relative z-1 before:content-[\'\'] before:absolute before:inset-0 before:bg-[var(--wot-primary-3)] before:dark:bg-[var(--wot-primary-10)] before:dark:opacity-70 before:rounded-[inherit] before:z-[-1]'],
-    ['mb-active-bg', 'bg-[var(--wot-primary-2)] dark:bg-[var(--wot-primary-10)]'],
-    ['mb-filled-bg', 'bg-[var(--wot-primary-2)] dark:bg-[var(--wot-primary-10)]'],
+    ['mb-block-bg', 'bg-mb-block-color dark:bg-mb-block-color-dark'],
+    // ['mb-active-bg', 'bg-[var(--wot-primary-2)] dark:bg-[color-mix(in_srgb,var(--wot-primary-9)_70%,transparent)]'],
+    ['mb-filled-bg', 'bg-[var(--wot-primary-3)] dark:bg-[var(--wot-primary-9)]'],
+    ['mb-filled-op-bg', 'bg-[color-mix(in_srgb,var(--wot-primary-3)_70%,transparent)] dark:bg-[color-mix(in_srgb,var(--wot-primary-10)_70%,transparent)]'],
     ['mb-selected-ring', 'ring-[var(--wot-primary-3)] dark:ring-[var(--wot-primary-10)]'],
     ['mb-backdrop-blur-bg', 'bg-white/30 backdrop-blur-sm dark:bg-black/30 shadow-lg'],
     ['center', 'flex justify-center items-center'],
@@ -104,6 +103,10 @@ export default defineConfig({
       'income-color': '#4ADE80',
       'surplus-color': '#818CF8',
       'refund-color': '#F57F00',
+      'mb-block-color': {
+        dark: '#191919',
+        DEFAULT: '#ffffff',
+      },
     },
     fontSize: {
       /** 提供更小号的字体，用法如：text-2xs */

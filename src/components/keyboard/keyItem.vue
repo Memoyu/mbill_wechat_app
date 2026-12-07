@@ -61,7 +61,7 @@ function handleTap() {
 }
 
 .keyboard-key-emphasize {
-  @apply: dark:bg-[var(--wot-primary-10)] bg-[var(--wot-primary-3)];
+  @apply: mb-filled-op-bg;
   font-weight: 400;
 }
 

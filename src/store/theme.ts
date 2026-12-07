@@ -81,6 +81,8 @@ export const useThemeStore = defineStore(
         ...themeVars.value,
         ...buildThemeVars(color),
       }
+
+      console.log(themeVars.value)
     }
 
     /**

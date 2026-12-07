@@ -70,12 +70,12 @@ function handleClose() {
     position="bottom"
     :close-on-click-modal="true"
     :safe-area-inset-bottom="true"
-    custom-class="rounded-t-3xl relative !bg-[var(--wot-filled-content)]"
+    custom-class="rounded-t-3xl relative !mb-block-bg"
     :custom-style="popupStyle"
     @close="handleClose"
     @after-enter="emit('after-enter')"
   >
-    <view class="sticky left-0 right-0 top-0 z-10 bg-[var(--wot-filled-content)] py-3">
+    <view class="sticky left-0 right-0 top-0 z-10 bg-inherit py-3">
       <view class="flex items-center justify-between px-4">
         <text class="line-clamp-1 text-base font-semibold">
           {{ title }}

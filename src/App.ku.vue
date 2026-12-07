@@ -9,8 +9,15 @@ onShow(() => {
 const helloKuRoot = ref('Hello AppKuVue')
 const exposeRef = ref('this is form app.Ku.vue')
 
-const { theme, themeVars } = useTheme()
+const { isDark, theme, themeVars } = useTheme()
 const startupStore = useStartupStore()
+
+function GetThemeVars() {
+  return {
+    ...themeVars.value,
+    filledContent: isDark.value ? '#000000' : '#f2f3f5',
+  }
+}
 
 defineExpose({
   exposeRef,
@@ -24,7 +31,7 @@ defineExpose({
       {{ helloKuRoot }}，这里可以配置全局的东西
     </view> -->
 
-    <wd-config-provider :theme="theme" :theme-vars="themeVars" :custom-class="`page-wraper ${theme}`">
+    <wd-config-provider :theme="theme" :theme-vars="GetThemeVars()" :custom-class="`page-wraper ${theme}`">
       <KuRootView />
       <global-loading />
       <global-toast />

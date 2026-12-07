@@ -188,7 +188,7 @@ function handleSummaryRefresh() {
       <view class="user-block !px-2">
         <wd-grid :column="4">
           <wd-grid-item v-for="item in actions" :key="item.title" @tap="item.action">
-            <view class="z-1 flex flex-col items-center rounded-2xl mb-active-bg p-2">
+            <view class="flex flex-col items-center rounded-2xl mb-filled-op-bg p-2">
               <text class="my-icons text-3xl" :class="[item.icon]" />
               <text class="text-xs">{{ item.title }}</text>
             </view>
@@ -214,8 +214,11 @@ function handleSummaryRefresh() {
 </template>
 
 <style lang="scss" scoped>
+:deep(.wd-grid-item__content) {
+  background: transparent !important;
+}
 .user-block {
-  @apply: mb-block-bg py-3 px-4 overflow-hidden border border-gray-100 rounded-2xl;
+  @apply: mb-content-bg py-3 px-4 overflow-hidden border border-gray-100 rounded-2xl;
   box-shadow:
     0 8px 20px -6px rgba(0, 0, 0, 0.06),
     0 4px 12px -4px rgba(0, 0, 0, 0.03);

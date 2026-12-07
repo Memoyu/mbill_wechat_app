@@ -112,7 +112,7 @@ function handleAllSelectClick() {
   <bottom-popup v-model="visible" title="分类选择" @confirm="handleConfirm" @after-enter="handleAfterEnter">
     <template #action>
       <view class="flex items-center justify-between">
-        <view class="rounded-full mb-active-bg px-2 py-1">
+        <view class="rounded-full mb-filled-op-bg px-2 py-1">
           <segmented ref="typeSegRef" v-model="type" :gap="6" :options="billOptions" />
         </view>
         <view
