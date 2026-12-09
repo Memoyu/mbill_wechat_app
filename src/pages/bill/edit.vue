@@ -106,7 +106,7 @@ function calcFixedHeight() {
       getRect('#TOP_NAVBAR', false, proxy),
       getRect('#BOTTOM_INPUT', false, proxy),
     ]).then(([navRect, inputRect]) => {
-      cpHeight.value = systemInfo.windowHeight - ((navRect.height ?? 0) + (inputRect.height ?? 0))
+      cpHeight.value = systemInfo.windowHeight - ((navRect.height ?? 0) + (inputRect.height ?? 0)) + 2 // 2px用作阴影的兼容
       // console.log(navRect, inputRect, cpHeight.value, 'cpHeight')
     })
   })
@@ -317,7 +317,7 @@ function handleAddressPrefixIcon() {
         </view>
       </view>
     </template>
-    <template #prefix-action>
+    <template #prefix>
       <view class="rounded-full mb-filled-op-bg px-2 py-1">
         <segmented v-model="bill.type" :gap="6" :options="typeOptions" />
       </view>
@@ -333,7 +333,7 @@ function handleAddressPrefixIcon() {
     @change="handleCategoryChange"
   />
 
-  <view id="BOTTOM_INPUT" class="absolute bottom-0 left-0 right-0 pt-2 space-y-2">
+  <view id="BOTTOM_INPUT" class="!shadow-t-lg absolute bottom-0 left-0 right-0 z-3 mb-backdrop-blur-bg pt-2 space-y-2">
     <!-- 标签 -->
     <view v-if="hasTag" class="hide-view-scrollbar overflow-x-auto px-1">
       <view class="min-w-max flex items-center gap-1 whitespace-nowrap">

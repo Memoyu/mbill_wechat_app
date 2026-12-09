@@ -20,7 +20,7 @@ const hasChild = computed(() => props.item.childs && props.item.childs.length > 
 
 <template>
   <view class="rounded-lg">
-    <checked-mask :value="isSelected" position="lt">
+    <checked-mask :value="isSelected" position="lt" :show-bg="true">
       <view class="h-full flex flex-col justify-center gap-1 px-1" :style="{ height: `${height}px` }">
         <view class="flex justify-center" :class="[hasChild ? 'grid-select-item-has-more' : '']">
           <bill-icon :icon="item.icon" :text="item.name" :css-icon="cssIcon" />

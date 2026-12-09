@@ -23,7 +23,7 @@ function handleNavigateTo(path: string) {
 <template>
   <view class="fixed bottom-8 left-0 right-0 z-2 mx-auto w-90% flex animate-fade-in-up animate-duration-400 animate-ease-out">
     <view
-      class="mb-backdrop-blur-bg flex flex-1 items-center justify-between rounded-full p-2"
+      class="flex flex-1 items-center justify-between rounded-full mb-backdrop-blur-bg p-2"
       :style="{ boxShadow: '0 8px 24px -6px rgba(0,0,0,0.12), 0 4px 8px -4px rgba(0,0,0,0.08)' }"
     >
       <view class="flex items-center gap-3">
@@ -59,7 +59,7 @@ function handleNavigateTo(path: string) {
         @tap="handleNavigateTo('/pages/bill/edit')"
       >
         <text class="i-lucide-plus" />
-        <text class="text-sm font-medium">添加</text>
+        <text class="text-sm font-medium">记账</text>
       </view>
     </view>
   </view>

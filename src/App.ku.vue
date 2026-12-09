@@ -16,6 +16,10 @@ function GetThemeVars() {
   return {
     ...themeVars.value,
     filledContent: isDark.value ? '#000000' : '#f2f3f5',
+    filledOppo: isDark.value ? '#191919' : '#ffffff',
+    pickerViewMaskStartColor: isDark.value ? '#191919D9' : themeVars.value.pickerViewMaskStartColor, // 主要在时间滚轮背景颜色，保持与弹窗颜色一致
+    pickerViewMaskEndColor: isDark.value ? '#19191933' : themeVars.value.pickerViewMaskEndColor,
+    inputBg: 'var(--wot-filled-bottom)',
   }
 }
 
@@ -36,9 +40,9 @@ defineExpose({
       <global-loading />
       <global-toast />
       <global-dialog />
-    </wd-config-provider>
 
-    <!-- 启动加载页 -->
-    <startup-loading v-if="startupStore.showStartup" />
+      <!-- 启动加载页 -->
+      <startup-loading v-if="startupStore.showStartup" />
+    </wd-config-provider>
   </view>
 </template>

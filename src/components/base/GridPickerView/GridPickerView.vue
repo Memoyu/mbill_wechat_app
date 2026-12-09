@@ -30,12 +30,11 @@ const model = defineModel<string>({ default: '' })
 
 const $manage = 'manage'
 const { proxy } = getCurrentInstance() as any
+const { vibrate } = useVibrate()
 
 const scrollTop = ref(0)
-
 // 数据项映射：id -> { ridx, item, parent }
 const itemMaps: any = {}
-
 const itmeHeight = ref(70)
 const rows = ref<any[][]>([])
 const rowIndex = ref(-1)
@@ -172,6 +171,7 @@ function handleItemTap(item: any) {
 
   noScroll.value = true
   setActive(id)
+  vibrate()
 }
 
 /**
@@ -312,10 +312,6 @@ function isCurrentRow(rowIdx: number) {
   border-width: 0 8px 8px 8px;
   transition: left 0.3s ease;
 
-  @apply border-x-transparent  border-t-transparent border-b-mb-block-color;
-}
-
-.dark .child-arrow {
-  @apply !border-b-mb-block-color-dark;
+  @apply border-x-transparent  border-t-transparent border-b-[var(--wot-filled-oppo)];
 }
 </style>

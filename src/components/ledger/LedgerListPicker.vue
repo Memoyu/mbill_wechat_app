@@ -21,6 +21,8 @@ const selecteds = defineModel<string[]>()
 const visible = defineModel<boolean>('visible')
 
 const ledgerStore = useLedgerStore()
+const { vibrate } = useVibrate()
+
 const ledgers = computed(() => ledgerStore.ledgers)
 
 const isAllSelected = ref()
@@ -68,6 +70,7 @@ function handleLedgerClick(ledger: ILedger) {
   else {
     innerSelecteds.value.push(ledger.ledgerId)
   }
+  vibrate()
 }
 </script>
 
@@ -91,7 +94,7 @@ function handleLedgerClick(ledger: ILedger) {
         <view class="p-2 space-y-1.5">
           <view v-for="ledger in ledgers" :key="ledger.ledgerId" class="rounded-lg" @tap="handleLedgerClick(ledger)">
             <checked-mask :value="isSelected(ledger)">
-              <view class="flex items-center truncate mb-block-bg p-3 text-sm">
+              <view class="flex items-center truncate mb-filled-op-bg p-3 text-sm">
                 {{ ledger.name }}
               </view>
             </checked-mask>

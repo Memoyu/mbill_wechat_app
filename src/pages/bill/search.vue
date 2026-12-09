@@ -74,7 +74,7 @@ function handleQuery(page: number, size: number) {
     <template #top>
       <!-- 导航栏 -->
       <nav-bar id="TOP_NAVBAR" title="账单搜索">
-        <template #suffix-action>
+        <template #suffix>
           <view class="mt-3 w-full">
             <wd-search
               v-model="search"

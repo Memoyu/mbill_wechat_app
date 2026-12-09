@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits(['change'])
 const show = defineModel<boolean>()
 
+const { vibrate } = useVibrate()
 const ledgerStore = useLedgerStore()
 const ledgerPickerStore = useLedgerPickerStore()
 
@@ -40,6 +41,7 @@ function handleLedgerItemClick(item: ILedger) {
     ledgerPickerStore.toggleLedgerSelection(item.ledgerId)
     emit('change', ledgerPickerStore.selecteds)
   }
+  vibrate()
 }
 
 function handleCancelClick() {
@@ -104,7 +106,7 @@ function isSelected(ledger: ILedger) {
 
     <view class="relative p-3">
       <view class="grid grid-cols-2 gap-3">
-        <view v-for="leg in ledgers" :key="leg.ledgerId" class="rounded-lg mb-block-bg" @tap="handleLedgerItemClick(leg)">
+        <view v-for="leg in ledgers" :key="leg.ledgerId" class="rounded-lg mb-filled-op-bg" @tap="handleLedgerItemClick(leg)">
           <checked-mask :value="isSelected(leg)" position="lt">
             <view class="relative overflow-hidden">
               <!-- 账簿封面 -->
@@ -125,7 +127,7 @@ function isSelected(ledger: ILedger) {
                 <!-- 账本内容区域 -->
                 <view class="relative h-full flex flex-col overflow-hidden">
                   <!-- 账本名称 -->
-                  <text class="line-clamp-1 w-85% text-base text-gray-800 font-semibold">
+                  <text class="line-clamp-1 w-85% text-base text-gray-800 font-semibold dark:text-white">
                     {{ leg.name }}
                   </text>
 

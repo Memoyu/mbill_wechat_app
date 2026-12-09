@@ -24,7 +24,7 @@ function getRbga(pre: boolean = true) {
       <view
         v-for="i in 3"
         :key="`${i}-bg2`"
-        class="absolute rounded-full opacity-15"
+        class="absolute rounded-full opacity-15 dark:opacity-20"
         :style="{
           width: `${350 + i * 100}px`,
           height: `${350 + i * 100}px`,

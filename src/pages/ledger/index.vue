@@ -97,7 +97,7 @@ onMounted(() => {
   ledgerStore.loadLedgers()
   nextTick(() => {
     getRect('#TOP_NAVBAR', false, proxy).then((navRect) => {
-      scrollHeight.value = systemInfo.windowHeight - (navRect.height + 16) // 16为外层view的padding
+      scrollHeight.value = systemInfo.windowHeight - ((navRect.height ?? 0) + 16) // 16为外层view的padding
     })
   })
 })
@@ -239,7 +239,7 @@ function handleSortChange(list: ILedger[]) {
     <view class="px-3 py-2">
       <drag-sort-list-view :list="ledgers" :gap="8" key-prop="ledgerId" :height="scrollHeight" @change="handleSortChange">
         <template #content="{ listItem }">
-          <view class="relative overflow-hidden mb-block-bg p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
+          <view class="mb-block-bg relative overflow-hidden p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
             <!-- 账簿封面 -->
             <view class="bg-gradient-to-br">
               <!-- 装饰元素容器 -->

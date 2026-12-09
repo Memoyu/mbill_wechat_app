@@ -59,8 +59,8 @@ function formatLedgerName(ledgers: string[]) {
         <view class="more-content-title">
           所属账本
         </view>
-        <view class="rounded-sm bg-[var(--wot-input-bg)] p-3" @tap="showLedgerPicker = true">
-          <text v-if="!ledgerName || ledgerName.length <= 0" class="text-[#b1b4bf]">账本</text>
+        <view class="more-content-input" @tap="showLedgerPicker = true">
+          <text v-if="!ledgerName || ledgerName.length <= 0">账本</text>
           <text v-else class="line-clamp-1">{{ ledgerName }}</text>
         </view>
       </view>
@@ -98,5 +98,12 @@ function formatLedgerName(ledgers: string[]) {
 }
 .more-content-title {
   @apply font-bold pb-2;
+}
+
+.more-content-input {
+  @apply rounded-md bg-[var(--wot-filled-bottom)] p-3;
+  .text-empty {
+    @apply text-[#b1b4bf];
+  }
 }
 </style>

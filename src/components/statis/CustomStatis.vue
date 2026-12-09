@@ -141,10 +141,10 @@ function handleQuery() {
   <view v-if="mounted" :style="{ height: `${contentHeight}px` }" class="w-full">
     <z-paging ref="paging" :fixed="false" refresher-only @query="handleQuery">
       <template #top>
-        <view class="z-5 mb-backdrop-blur-bg px-5 py-3">
-          <view class="flex items-center justify-between">
+        <view class="z-1 mb-backdrop-blur-bg px-5 py-3">
+          <view class="flex items-center justify-between" @tap="showFilter = true">
             <text class="font-semibold">{{ dateText }}</text>
-            <action-btn @tap="showFilter = true">
+            <action-btn>
               <text class="i-lucide-filter" />
             </action-btn>
           </view>

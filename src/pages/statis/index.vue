@@ -83,7 +83,7 @@ function handleMoreConfirm() {
         </action-btn>
       </view>
     </template>
-    <template #prefix-action>
+    <template #prefix>
       <view class="mb-filled-op-bg rounded-full px-2 py-1">
         <segmented v-model="active" :gap="6" :options="options" />
       </view>

@@ -150,7 +150,7 @@ function handleQuery() {
   <view v-if="mounted" :style="{ height: `${contentHeight}px` }" class="w-full">
     <z-paging ref="paging" :fixed="false" refresher-only @query="handleQuery">
       <template #top>
-        <view class="mb-backdrop-blur-bg px-2 py-3">
+        <view class="z-1 mb-backdrop-blur-bg px-2 py-3">
           <!-- 月份选择器 -->
           <segmented v-model="active" :gap="8" :options="options" @scrolltolower="handleScrollToLower">
             <template #content="{ option }">

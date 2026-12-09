@@ -36,6 +36,7 @@ const indexBillStore = useIndexBillStore()
 
 const editShow = ref(false)
 const nickname = ref()
+const loadingSummary = ref(false)
 
 const summary = computed(() => indexBillStore.yearSummary)
 const user = computed(() => userStore.state.userInfo)
@@ -72,7 +73,13 @@ function handleEditConfirm() {
  * 刷新年汇总统计
  */
 function handleSummaryRefresh() {
-  indexBillStore.loadYearSummary()
+  loadingSummary.value = true
+  indexBillStore.loadYearSummary().finally(() => {
+    // 延时关闭，不然没有动画
+    setTimeout(() => {
+      loadingSummary.value = false
+    }, 1000)
+  })
 }
 </script>
 
@@ -86,8 +93,11 @@ function handleSummaryRefresh() {
         <button class="avatar-box" open-type="chooseAvatar" @chooseavatar="handleChooseAvatar">
           <wd-avatar :size="40" :src="user.avatar" />
         </button>
-        <view class="ml-3 flex flex-col">
-          <text class="text-base font-semibold" @tap="handelNicknameInput">{{ user.nickname || '未登录' }}</text>
+        <view class="ml-3 flex flex-col space-y-1">
+          <view class="flex items-center font-semibold space-x-2" @tap="handelNicknameInput">
+            <text class="text-lg">{{ user.nickname || '未登录' }}</text>
+            <!-- <text v-if="user.nickname" class="i-lucide-square-pen" /> -->
+          </view>
           <text class="text-xs text-gray-400 font-bold">已坚持记账{{ user.billDay }}天，共{{ user.billCount }}条账单</text>
         </view>
       </view>
@@ -122,7 +132,7 @@ function handleSummaryRefresh() {
           <text>年汇总统计</text>
 
           <action-btn @tap="handleSummaryRefresh">
-            <wd-icon name="refresh" size="16" />
+            <wd-icon name="refresh" size="16" :custom-class="loadingSummary ? 'animate-spin' : ''" />
           </action-btn>
         </view>
         <view class="flex flex-col gap-3 text-gray-500">
@@ -188,7 +198,7 @@ function handleSummaryRefresh() {
       <view class="user-block !px-2">
         <wd-grid :column="4">
           <wd-grid-item v-for="item in actions" :key="item.title" @tap="item.action">
-            <view class="flex flex-col items-center rounded-2xl mb-filled-op-bg p-2">
+            <view class="flex flex-col items-center rounded-xl mb-filled-op-bg p-3">
               <text class="my-icons text-3xl" :class="[item.icon]" />
               <text class="text-xs">{{ item.title }}</text>
             </view>

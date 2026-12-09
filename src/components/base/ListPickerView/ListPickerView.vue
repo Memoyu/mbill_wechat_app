@@ -36,6 +36,8 @@ defineExpose({
   selectAll,
 })
 
+const { vibrate } = useVibrate()
+
 const collapseRef = ref()
 const innerExpandeds = ref<string[]>([])
 
@@ -69,6 +71,7 @@ function handleItemClick(item: any) {
     selecteds.value.push(item[props.valueKey])
   }
   emit('change', selecteds.value)
+  vibrate()
 }
 
 function isSelected(item: any) {

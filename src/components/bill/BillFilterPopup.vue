@@ -180,7 +180,7 @@ function showItem(index: number) {
             近6月
           </wd-radio>
         </wd-radio-group>
-        <view class="flex items-center justify-between">
+        <view class="mt-1 flex items-center justify-between">
           <wd-input v-model="filter.beginDate" placeholder="起始时间" custom-class="rounded-md" readonly @tap="handleDateRange(0)" />
           <view class="px-4">
             -
@@ -274,7 +274,7 @@ function showItem(index: number) {
 }
 
 .filter-content-input {
-  @apply rounded-md bg-[var(--wot-filled-oppo)] p-3;
+  @apply rounded-md bg-[var(--wot-filled-bottom)] p-3;
   .text-empty {
     @apply text-[#b1b4bf];
   }

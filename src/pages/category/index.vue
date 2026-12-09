@@ -276,7 +276,7 @@ function handleDelete() {
   <page-meta :page-style="`overflow:${editShow ? 'hidden' : 'visible'};`" />
   <draw-background2 />
   <nav-bar id="TOP_NAVBAR" :actions="navActions" title="分类管理">
-    <template #suffix-action>
+    <template #suffix>
       <view class="rounded-full mb-filled-op-bg px-2 py-1">
         <segmented v-model="type" :gap="6" :options="typeActions" />
       </view>

@@ -61,7 +61,7 @@ watch(() => [navbarHeight.value, calendarHeight.value], ([nav, cal]) => {
   // 更新组件高度
   contentHeight.value = systemInfo.windowHeight - nav - 12 // 容器顶部pt
   floatingHeight.value = contentHeight.value - cal - 12 // 日历与浮窗之间的间隙
-  anchors.value = [floatingHeight.value, systemInfo.windowHeight * 0.78]
+  anchors.value = [floatingHeight.value, systemInfo.windowHeight - nav - 60] // 60 为周标题到屏幕顶端距离
 })
 
 // onLoad(() => {
@@ -183,7 +183,7 @@ function handleListQuery(page: number, size: number) {
         </view>
       </view>
     </template>
-    <template #prefix-action>
+    <template #prefix>
       <view class="mt-2 w-full flex items-center gap-2 text-sm">
         <view class="flex gap-1">
           <text>支</text>
@@ -211,7 +211,7 @@ function handleListQuery(page: number, size: number) {
   <view :style="{ height: `${contentHeight}px` }" class="w-full pt-3">
     <z-paging ref="calendarPaging" :fixed="false" refresher-only @query="handleCalendarQuery">
       <!-- 日历组件 -->
-      <view class="mx-3 rounded-3xl mb-block-bg p-2">
+      <view class="mb-block-bg mx-3 rounded-3xl p-2">
         <calendar v-model="date" v-model:month="month" :data="monthSummary" @change="handleMonthChange" @selected="handleDateChange" @heightchange="handleCalHeightChange" />
       </view>
     </z-paging>

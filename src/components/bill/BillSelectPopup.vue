@@ -132,7 +132,7 @@ function isSelected(bill: IBillPageItem) {
         <view class="p-2 space-y-2">
           <view v-for="b in bills" :key="b.billId">
             <view class="rounded-lg" @tap.stop="handleSelectBill(b)">
-              <checked-mask :value="isSelected(b)">
+              <checked-mask :value="isSelected(b)" :show-bg="true">
                 <view class="p-2">
                   <bill-item :bill="b" />
                 </view>

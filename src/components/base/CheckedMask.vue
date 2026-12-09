@@ -18,7 +18,6 @@ const props = withDefaults(defineProps<{
   checkClass?: string
 }>(), {
   showCheck: true,
-  showBg: true,
   position: 'rc',
   maskClass: '',
   checkClass: '',
@@ -36,13 +35,14 @@ const rootClass = computed(() => {
 const maskClass = computed(() => {
   const clazz: Record<string, boolean> = {
     'absolute inset-0 rounded-[inherit] overflow-hidden transition-all duration-200 ring-2 mb-selected-ring': true,
+    'before:mb-filled-op-bg': props.showBg,
   }
   return normalizeClass([clazz, props.maskClass])
 })
 
 const checkClass = computed(() => {
   const clazz: Record<string, boolean> = {
-    'absolute h-6 w-6 bg-[var(--wot-primary-3)] dark:bg-[var(--wot-primary-10)] flex animate-fade-in animate-duration-200 rounded-full shadow-sm z-10': true,
+    'absolute h-6 w-6 bg-[var(--wot-primary-6)] flex animate-fade-in animate-duration-200 rounded-full shadow-sm z-10': true,
     'items-end justify-end -left-2 -top-2': props.position === 'lt',
     'items-center justify-center inset-y-1/2 -translate-y-1/2 left-2': props.position === 'lc',
     'items-center justify-center inset-y-1/2 -translate-y-1/2 right-2': props.position === 'rc',
@@ -77,9 +77,9 @@ const checkClass = computed(() => {
   &:before {
     content: '';
     position: absolute;
+    inset: 0;
     border-radius: inherit;
     z-index: -1;
-    @apply: inset-0 mb-filled-op-bg;
   }
 }
 </style>

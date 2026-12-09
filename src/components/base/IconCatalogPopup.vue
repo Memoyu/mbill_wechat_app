@@ -73,7 +73,7 @@ const activeTranslateY = computed(() => `-${Number(active.value) * 100}%`)
           <view class="grid grid-cols-5 gap-2 px-1 py-2">
             <view v-for="icon in catalog.icons" :key="icon.path" class="flex items-center justify-center">
               <view class="rounded-full">
-                <checked-mask :value="activeIcon === icon.path" :show-check="false" :show-bg="false">
+                <checked-mask :value="activeIcon === icon.path" :show-check="false">
                   <view
                     class="h-32px shadow-sm transition-all duration-200"
                     hover-class="scale-95 shadow-md"

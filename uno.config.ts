@@ -73,11 +73,11 @@ export default defineConfig({
   ],
   shortcuts: [
     ['mb-content-bg', 'bg-[var(--wot-filled-content)]'],
-    ['mb-block-bg', 'bg-mb-block-color dark:bg-mb-block-color-dark'],
-    // ['mb-active-bg', 'bg-[var(--wot-primary-2)] dark:bg-[color-mix(in_srgb,var(--wot-primary-9)_70%,transparent)]'],
-    ['mb-filled-bg', 'bg-[var(--wot-primary-3)] dark:bg-[var(--wot-primary-9)]'],
+    ['mb-block-bg', 'bg-[var(--wot-filled-oppo)]'],
+    ['mb-active-bg', 'bg-[var(--wot-primary-4)] dark:bg-[var(--wot-primary-9)]'],
+    ['mb-filled-bg', 'bg-[var(--wot-primary-3)] dark:bg-[var(--wot-primary-10)]'],
     ['mb-filled-op-bg', 'bg-[color-mix(in_srgb,var(--wot-primary-3)_70%,transparent)] dark:bg-[color-mix(in_srgb,var(--wot-primary-10)_70%,transparent)]'],
-    ['mb-selected-ring', 'ring-[var(--wot-primary-3)] dark:ring-[var(--wot-primary-10)]'],
+    ['mb-selected-ring', 'ring-[var(--wot-primary-6)]'],
     ['mb-backdrop-blur-bg', 'bg-white/30 backdrop-blur-sm dark:bg-black/30 shadow-lg'],
     ['center', 'flex justify-center items-center'],
   ],
@@ -96,6 +96,7 @@ export default defineConfig({
     ],
     ['pt-safe', { 'padding-top': 'env(safe-area-inset-top)' }],
     ['pb-safe', { 'padding-bottom': 'env(safe-area-inset-bottom)' }],
+    ['shadow-t-lg', { 'box-shadow': '0 -10px 15px -3px rgb(0 0 0 / 0.1), 0 -4px 6px -4px rgb(0 0 0 / 0.1)' }],
   ],
   theme: {
     colors: {
@@ -103,10 +104,6 @@ export default defineConfig({
       'income-color': '#4ADE80',
       'surplus-color': '#818CF8',
       'refund-color': '#F57F00',
-      'mb-block-color': {
-        dark: '#191919',
-        DEFAULT: '#ffffff',
-      },
     },
     fontSize: {
       /** 提供更小号的字体，用法如：text-2xs */

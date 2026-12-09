@@ -61,7 +61,7 @@ onLoad(() => {
 
 // 监听账本选中
 watch (() => ledgerPickerStore.selecteds, () => {
-  // paging.value.reload()
+  paging.value.reload()
 }, { deep: true })
 
 // 启动页完成后加载数据
@@ -185,12 +185,12 @@ function handleQuery(page: number) {
       </view>
 
       <!-- 账单金额汇总 -->
-      <view class="mx-3 rounded-lg mb-block-bg p-3">
+      <view class="mb-block-bg mx-3 rounded-lg p-3">
         <amount-summary />
       </view>
 
       <!-- 账单金额汇总统计 -->
-      <view v-if="indexBillStore.showChart" class="mx-3 rounded-lg mb-block-bg px-2 py-3">
+      <view v-if="indexBillStore.showChart" class="mb-block-bg mx-3 rounded-lg px-2 py-3">
         <summary-charts @more="chartSettingShow = true" />
       </view>
     </view>

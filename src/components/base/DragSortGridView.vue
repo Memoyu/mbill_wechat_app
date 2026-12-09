@@ -150,9 +150,9 @@ function calculateItemSize() {
       getRect('.dragGridSlotContent', false, proxy).then((slotRect) => {
         // 更新项的宽度和高度
         if (slotRect) {
-          itemHeight.value = slotRect.height
+          itemHeight.value = (slotRect.height ?? 0)
         }
-        itemWidth.value = toFixed((boxRect.width - ((props.column - 1) * props.gap)) / props.column)
+        itemWidth.value = toFixed(((boxRect.width ?? 0) - ((props.column - 1) * props.gap)) / props.column)
 
         // 更新列表项坐标数据
         showList.value.map((item) => {
@@ -364,7 +364,7 @@ function getListIndex(dragId: string, list = sortList.value) {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: var(--wot-opac-7_55);
   z-index: 9;
 }
 

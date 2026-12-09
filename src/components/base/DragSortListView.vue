@@ -293,7 +293,7 @@ function setExpand(item: DragSortShowItem) {
 function updateItemMaxHeight(item: DragSortShowItem, invoke?: () => void) {
   getRect(`#dragContent${item.drag_id}`, false, proxy).then((contentRect) => {
     // console.log(contentRect, 'updateItemMaxHeight')
-    item.maxHeight = contentRect.height
+    item.maxHeight = (contentRect.height ?? 0)
     invoke && invoke()
   })
 }
@@ -494,7 +494,7 @@ function getListIndex(dragId: string, list = sortList.value) {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: var(--wot-opac-7_55);
   z-index: 9;
 }
 

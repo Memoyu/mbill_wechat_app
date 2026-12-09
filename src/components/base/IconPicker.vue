@@ -119,7 +119,7 @@ defineExpose({ scrollIntoView })
         <view class="grid grid-cols-5 gap-2 px-1 py-2">
           <view v-for="icon in catalog.icons" :key="icon.path" class="flex items-center justify-center">
             <view class="rounded-full">
-              <checked-mask :value="selected === icon.id" :show-check="false" :show-bg="false">
+              <checked-mask :value="selected === icon.id" :show-check="false">
                 <view
                   :id="`ICON-ITEM-${icon.id}`"
                   class="h-32px"
