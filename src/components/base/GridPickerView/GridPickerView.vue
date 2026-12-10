@@ -285,7 +285,12 @@ function isCurrentRow(rowIdx: number) {
               class="overflow-hidden rounded-lg mb-block-bg transition-all duration-300 ease-in-out"
             >
               <view class="p-2" :style="{ ...itemsBoxStyle }">
-                <view v-for="child in rowChilds" :id="`ITEM-${child[props.idKey]}`" :key="`child-${child[props.idKey]}`" @tap="handleItemTap(child)">
+                <view
+                  v-for="child in (isCurrentRow(rowIdx) ? rowChilds : [])"
+                  :id="`ITEM-${child[props.idKey]}`"
+                  :key="`child-${child[props.idKey]}`"
+                  @tap="handleItemTap(child)"
+                >
                   <grid-picker-view-item
                     :height="itmeHeight"
                     :is-selected="child[props.idKey] === currentId"
