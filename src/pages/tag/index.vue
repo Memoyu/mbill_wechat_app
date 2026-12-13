@@ -223,49 +223,47 @@ function handleDelete() {
   <page-meta :page-style="`overflow:${editShow ? 'hidden' : 'visible'};`" />
   <draw-background2 />
   <nav-bar id="TOP_NAVBAR" :actions="navActions" title="标签管理" />
-  <view class="w-screen">
-    <view class="p-2">
-      <drag-sort-list-view expand :gap="8" :list="tags" key-prop="tagId" :height="scrollHeight" @change="handleSortChange">
-        <template #title="{ listItem }">
-          <view class="tag-title-box">
-            <view class="flex items-center justify-between">
-              <view class="mr-3">
-                <wd-icon v-if="listItem.expand" name="caret-down" />
-                <wd-icon v-else name="caret-right" />
-              </view>
-              <view class="flex-1 font-bold">
-                {{ listItem.name }}
-              </view>
-
-              <action-btn @tap.stop="handleTagActions(listItem)">
-                <wd-icon size="10" name="more" />
-              </action-btn>
+  <view class="w-screen pt-2">
+    <drag-sort-list-view expand :gap="8" :list="tags" key-prop="tagId" :height="scrollHeight" @change="handleSortChange">
+      <template #title="{ listItem }">
+        <view class="mx-3 mb-block-bg p-3" :class="[listItem.expand ? 'rounded-t-lg' : 'rounded-lg']">
+          <view class="flex items-center justify-between">
+            <view class="mr-3">
+              <wd-icon v-if="listItem.expand" name="caret-down" />
+              <wd-icon v-else name="caret-right" />
             </view>
+            <view class="flex-1 font-bold">
+              {{ listItem.name }}
+            </view>
+
+            <action-btn @tap.stop="handleTagActions(listItem)">
+              <wd-icon size="10" name="more" />
+            </action-btn>
           </view>
-        </template>
-        <template #content="{ listItem }">
-          <view class="tag-content-box">
-            <drag-sort-grid-view
-              :gap="8"
-              :column="4"
-              :init-height="32"
-              :list="listItem.childs"
-              key-prop="tagId"
-              @change="list => handleChildSortChange(list, listItem)"
-              @tap="data => handleChildItemTap(listItem, data)"
-            >
-              <template #content="{ gridItem }">
-                <view class="flex items-center justify-center mb-filled-op-bg px-1.5 py-2">
-                  <view class="tag-item-title line-clamp-1 text-nowrap">
-                    {{ gridItem.name }}
-                  </view>
+        </view>
+      </template>
+      <template #content="{ listItem }">
+        <view class="mx-3 rounded-b-lg mb-block-bg p-2">
+          <drag-sort-grid-view
+            :gap="8"
+            :column="4"
+            :init-height="32"
+            :list="listItem.childs"
+            key-prop="tagId"
+            @change="list => handleChildSortChange(list, listItem)"
+            @tap="data => handleChildItemTap(listItem, data)"
+          >
+            <template #content="{ gridItem }">
+              <view class="flex items-center justify-center mb-filled-op-bg px-1.5 py-2">
+                <view class="mt-1 truncate text-xs">
+                  {{ gridItem.name }}
                 </view>
-              </template>
-            </drag-sort-grid-view>
-          </view>
-        </template>
-      </drag-sort-list-view>
-    </view>
+              </view>
+            </template>
+          </drag-sort-grid-view>
+        </view>
+      </template>
+    </drag-sort-list-view>
   </view>
 
   <!-- 更多操作 -->
@@ -287,17 +285,4 @@ function handleDelete() {
 </template>
 
 <style lang="scss" scoped>
-.tag-title-box {
-  box-sizing: border-box;
-  padding: 0.7rem;
-  @apply mb-block-bg;
-}
-
-.tag-content-box {
-  @apply mb-block-bg p-2;
-}
-
-.tag-item-title {
-  font-size: 12px;
-}
 </style>

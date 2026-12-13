@@ -255,51 +255,51 @@ function handleDelete() {
   <page-meta :page-style="`overflow:${editShow ? 'hidden' : 'visible'};`" />
   <draw-background2 />
   <nav-bar id="TOP_NAVBAR" :actions="navActions" title="账户管理" />
-  <view class="w-screen">
-    <view class="p-2">
-      <drag-sort-list-view expand :gap="8" :list="accounts" key-prop="accountId" :height="scrollHeight" @change="handleSortChange">
-        <template #title="{ listItem }">
-          <view class="account-title-box">
-            <view class="flex items-center justify-between">
-              <view class="mr-3">
-                <wd-icon v-if="listItem.expand" name="caret-down" />
-                <wd-icon v-else name="caret-right" />
-              </view>
-              <bill-icon size="28" :icon="listItem.icon" :text="listItem.name" />
-              <view class="ml-1 flex-1 font-bold">
-                {{ listItem.name }}
-              </view>
-
-              <action-btn @tap.stop="handleAccountActions(listItem)">
-                <wd-icon size="10" name="more" />
-              </action-btn>
+  <view class="w-screen pt-2">
+    <drag-sort-list-view expand :gap="8" :list="accounts" key-prop="accountId" :height="scrollHeight" @change="handleSortChange">
+      <template #title="{ listItem }">
+        <view class="mx-3 mb-block-bg p-3" :class="[listItem.expand ? 'rounded-t-lg' : 'rounded-lg']">
+          <view class="flex items-center justify-between">
+            <view class="mr-3">
+              <wd-icon v-if="listItem.expand" name="caret-down" />
+              <wd-icon v-else name="caret-right" />
             </view>
+            <bill-icon size="28" :icon="listItem.icon" :text="listItem.name" />
+            <view class="ml-1 flex-1 font-bold">
+              {{ listItem.name }}
+            </view>
+
+            <action-btn @tap.stop="handleAccountActions(listItem)">
+              <wd-icon size="10" name="more" />
+            </action-btn>
           </view>
-        </template>
-        <template #content="{ listItem }">
-          <view class="account-content-box">
-            <drag-sort-grid-view
-              :gap="8"
-              :column="5"
-              :init-height="62"
-              :list="listItem.childs"
-              key-prop="accountId"
-              @change="list => handleChildSortChange(list, listItem)"
-              @tap="data => handleChildItemTap(listItem, data)"
-            >
-              <template #content="{ gridItem }">
-                <view class="flex flex-col items-center p-2">
+        </view>
+      </template>
+      <template #content="{ listItem }">
+        <view class="mx-3 rounded-b-lg mb-block-bg p-2">
+          <drag-sort-grid-view
+            :gap="8"
+            :column="5"
+            :init-height="62"
+            :list="listItem.childs"
+            key-prop="accountId"
+            @change="list => handleChildSortChange(list, listItem)"
+            @tap="data => handleChildItemTap(listItem, data)"
+          >
+            <template #content="{ gridItem }">
+              <view class="flex flex-col p-2 text-center">
+                <view class="w-full flex items-center justify-center">
                   <bill-icon :icon="gridItem.icon" :text="gridItem.name" />
-                  <view class="account-item-title line-clamp-1 mt-1 mt-1 text-nowrap">
-                    {{ gridItem.name }}
-                  </view>
                 </view>
-              </template>
-            </drag-sort-grid-view>
-          </view>
-        </template>
-      </drag-sort-list-view>
-    </view>
+                <view class="mt-1 truncate text-xs">
+                  {{ gridItem.name }}
+                </view>
+              </view>
+            </template>
+          </drag-sort-grid-view>
+        </view>
+      </template>
+    </drag-sort-list-view>
   </view>
 
   <!-- 更多操作 -->
@@ -336,16 +336,4 @@ function handleDelete() {
 </template>
 
 <style lang="scss" scoped>
-.account-title-box {
-  box-sizing: border-box;
-  padding: 0.7rem;
-  @apply mb-block-bg;
-}
-
-.account-content-box {
-  @apply mb-block-bg p-2;
-}
-.account-item-title {
-  font-size: 12px;
-}
 </style>

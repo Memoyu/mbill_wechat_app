@@ -501,6 +501,5 @@ function getListIndex(dragId: string, list = sortList.value) {
 .drag-movable-item {
   width: 100%;
   overflow: hidden;
-  border-radius: 10px;
 }
 </style>

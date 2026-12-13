@@ -235,10 +235,10 @@ function handleSortChange(list: ILedger[]) {
   <draw-background2 />
   <nav-bar id="TOP_NAVBAR" :actions="navActions" title="账本管理" />
   <view class="w-screen">
-    <view class="px-3 py-2">
+    <view class="py-2">
       <drag-sort-list-view :list="ledgers" :gap="8" key-prop="ledgerId" :height="scrollHeight" @change="handleSortChange">
         <template #content="{ listItem }">
-          <view class="relative overflow-hidden mb-block-bg p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
+          <view class="relative mx-3 overflow-hidden rounded-lg mb-block-bg p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
             <!-- 账簿封面 -->
             <view class="bg-gradient-to-br">
               <!-- 装饰元素容器 -->
@@ -256,7 +256,7 @@ function handleSortChange(list: ILedger[]) {
 
             <view class="flex rounded-2xl">
               <view class="flex flex-1 flex-col">
-                <text class="line-clamp-1 font-semibold">{{ listItem.name }}</text>
+                <text class="truncate font-semibold">{{ listItem.name }}</text>
                 <view class="mt-3 flex items-center text-xs">
                   <text>
                     收入
@@ -273,7 +273,7 @@ function handleSortChange(list: ILedger[]) {
                 </view>
               </view>
 
-              <view class="flex flex-shrink-0 flex-col justify-items-start">
+              <view v-if="listItem.owner" class="flex flex-shrink-0 flex-col justify-items-start">
                 <action-btn @tap.stop="handleLedgerActions(listItem)">
                   <wd-icon size="10" name="more" />
                 </action-btn>
@@ -299,7 +299,7 @@ function handleSortChange(list: ILedger[]) {
   <!-- 编辑账本 -->
   <center-popup v-model="editShow" :title="editTitle" @confirm="handleEditConfirm">
     <view class="px-3">
-      <wd-input v-model="editLedger.name" type="text" placeholder="账本名称" />
+      <wd-input v-model="editLedger.name" type="text" placeholder="账本名称" :maxlength="20" />
     </view>
   </center-popup>
 

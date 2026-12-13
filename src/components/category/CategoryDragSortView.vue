@@ -73,7 +73,7 @@ function handleChildItemTap(parent: any, data: any) {
 <template>
   <drag-sort-list-view expand :gap="8" :list="categories" key-prop="categoryId" :height="scrollHeight" @change="handleSortChange">
     <template #title="{ listItem }">
-      <view class="category-title-box">
+      <view class="mx-3 mb-block-bg p-3" :class="[listItem.expand ? 'rounded-t-lg' : 'rounded-lg']">
         <view class="flex items-center justify-center">
           <view class="mr-3">
             <wd-icon v-if="listItem.expand" name="caret-down" />
@@ -91,7 +91,7 @@ function handleChildItemTap(parent: any, data: any) {
       </view>
     </template>
     <template #content="{ listItem }">
-      <view class="category-content-box">
+      <view class="mx-3 rounded-b-lg mb-block-bg p-2">
         <drag-sort-grid-view
           :gap="8"
           :column="5"
@@ -102,9 +102,11 @@ function handleChildItemTap(parent: any, data: any) {
           @tap="data => handleChildItemTap(listItem, data)"
         >
           <template #content="{ gridItem }">
-            <view class="flex flex-col items-center p-2">
-              <bill-icon :icon="gridItem.icon" :text="gridItem.name" />
-              <view class="category-item-title line-clamp-1 mt-1 text-nowrap">
+            <view class="flex flex-col p-2 text-center">
+              <view class="w-full flex items-center justify-center">
+                <bill-icon :icon="gridItem.icon" :text="gridItem.name" />
+              </view>
+              <view class="mt-1 truncate text-xs">
                 {{ gridItem.name }}
               </view>
             </view>
@@ -116,17 +118,4 @@ function handleChildItemTap(parent: any, data: any) {
 </template>
 
 <style lang="scss" scoped>
-.category-title-box {
-  box-sizing: border-box;
-  padding: 0.7rem;
-  @apply mb-block-bg;
-}
-
-.category-content-box {
-  @apply mb-block-bg p-2;
-}
-
-.category-item-title {
-  font-size: 12px;
-}
 </style>

@@ -282,34 +282,32 @@ function handleDelete() {
       </view>
     </template>
   </nav-bar>
-  <view class="w-screen">
-    <view class="p-2">
-      <wd-tabs v-model="type" animated>
-        <wd-tab key="expend" title="支出" :name="BillTypeEnum.Expend">
-          <category-drag-sort-view
-            ref="expendsRef"
-            :type="BillTypeEnum.Expend"
-            :scroll-height="scrollHeight"
-            @actions="handleCategoryActions"
-            @sort-change="handleSortChange"
-            @child-sort-change="handleChildSortChange"
-            @child-tap="handleChildItemTap"
-          />
-        </wd-tab>
+  <view class="w-screen pt-2">
+    <wd-tabs v-model="type" animated>
+      <wd-tab key="expend" title="支出" :name="BillTypeEnum.Expend">
+        <category-drag-sort-view
+          ref="expendsRef"
+          :type="BillTypeEnum.Expend"
+          :scroll-height="scrollHeight"
+          @actions="handleCategoryActions"
+          @sort-change="handleSortChange"
+          @child-sort-change="handleChildSortChange"
+          @child-tap="handleChildItemTap"
+        />
+      </wd-tab>
 
-        <wd-tab key="income" title="收入" :name="BillTypeEnum.Income">
-          <category-drag-sort-view
-            ref="incomesRef"
-            :type="BillTypeEnum.Income"
-            :scroll-height="scrollHeight"
-            @actions="handleCategoryActions"
-            @sort-change="handleSortChange"
-            @child-sort-change="handleChildSortChange"
-            @child-tap="handleChildItemTap"
-          />
-        </wd-tab>
-      </wd-tabs>
-    </view>
+      <wd-tab key="income" title="收入" :name="BillTypeEnum.Income">
+        <category-drag-sort-view
+          ref="incomesRef"
+          :type="BillTypeEnum.Income"
+          :scroll-height="scrollHeight"
+          @actions="handleCategoryActions"
+          @sort-change="handleSortChange"
+          @child-sort-change="handleChildSortChange"
+          @child-tap="handleChildItemTap"
+        />
+      </wd-tab>
+    </wd-tabs>
   </view>
 
   <!-- 更多操作 -->
