@@ -147,10 +147,9 @@ function handleLedgerTap(ledger: any) {
   if (!ledger)
     return
 
-  // TODO 开发账本详情页后开放
-  // uni.navigateTo({
-  //   url: `/pages/ledger/detail?ledgerId=${ledger.ledgerId}`,
-  // })
+  uni.navigateTo({
+    url: `/pages/ledger/detail?ledgerId=${ledger.ledgerId}`,
+  })
 }
 
 function handleChangeColorAction() {
@@ -239,7 +238,7 @@ function handleSortChange(list: ILedger[]) {
     <view class="px-3 py-2">
       <drag-sort-list-view :list="ledgers" :gap="8" key-prop="ledgerId" :height="scrollHeight" @change="handleSortChange">
         <template #content="{ listItem }">
-          <view class="mb-block-bg relative overflow-hidden p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
+          <view class="relative overflow-hidden mb-block-bg p-3 transition-all duration-200" @tap.stop="handleLedgerTap(listItem)">
             <!-- 账簿封面 -->
             <view class="bg-gradient-to-br">
               <!-- 装饰元素容器 -->

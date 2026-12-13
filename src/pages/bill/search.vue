@@ -93,7 +93,7 @@ function handleQuery(page: number, size: number) {
 
             <view class="mt-3 flex justify-between text-sm">
               <view class="flex gap-1">
-                <text>总条数</text>
+                <text>账单数</text>
                 <text class="font-semibold">
                   {{ total }}
                 </text>
